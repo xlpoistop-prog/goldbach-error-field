@@ -143,7 +143,7 @@ the same `c(k)` to within `0.005` (Section 5.1).
 | S5 | `c(k) = α^{ω(k)}λ(k)` (Liouville form) | **rejected** quantitatively | §4.6 |
 | S6 | `c` is universal in the weight | **established** (five weights) | §4.8 |
 | S7 | `c` is universal in scale | **rejected**: `c(2)` decays `−0.14→−0.09`, composite signs flip | §4.10 |
-| S8 | the effect is a property of the primes, not of the estimator | **established to the level of §5.13**: the estimator reading is closed; the zero reading is bounded at 2% (§5.12) and the arithmetic one is closed by sign and by size (§5.14) | §5.7, §5.12–§5.14 |
+| S8 | the effect is a property of the primes, not of the estimator | **established to the level of §5.13**: the estimator reading is closed; the zero reading is bounded at 2% (§5.12) and the arithmetic one is closed by sign and by size at every resolvable resolution (§5.14–§5.15) | §5.7, §5.12–§5.15 |
 
 ## 1.4 What this paper does not do
 
@@ -1625,6 +1625,84 @@ odd part beyond `mod 2310`; at `3465` cells the sampling floor (`7.4%`) is alrea
 effect, and testing it properly would need of order `10⁶` points. Recorded as the one surviving
 arithmetic loophole, and it is a narrow one: such an `f` would have to be flat in `v_2` to the
 level measured in (b) while oscillating in the odd part finely enough to escape `mod 2310`.
+§5.15 attacks it three ways and ends with a bound that does not depend on the form of `f`.
+
+
+## 5.15 The odd part above `mod 2310`: three attacks, and what is left
+
+§5.14 closed the arithmetic route at `mod 2310` and recorded one loophole: an `f` resolving the
+odd part more finely. That loophole is now attacked three ways. None of the three closes it
+completely, but together they change its character.
+
+**(a) The exact ladder, pushed to its limit.** The unbiased moment estimator
+`σ²_b(Q) = (MSB − MSW)/n̄` is correct even when the classes are small, so it survives the
+`3.1` samples per class that `mod 30030` leaves:
+
+| `Q` | classes | `n̄` | `σ²_b/Var(ε)` | permutation 95% | |
+|---|---|---|---|---|---|
+| 30 | 15 | 3133 | +0.0011 | 0.0002 | above null |
+| 210 | 105 | 448 | +0.0106 | 0.0005 | above null |
+| 2310 | 1155 | 41 | **+0.0203** | 0.0016 | above null |
+| 30030 | 15015 | 3.1 | **−0.0125** | 0.0070 | consistent with 0 |
+| **needed** | | | **+0.1459** | | |
+
+The ladder stops here: `510510` is larger than the window, so no class repeats and `MSW` has no
+degrees of freedom. *Caveat*: `210 | Q`, so class-mates are separated by multiples of `210` and
+the additive memory of §5.10 leaks into the class means. That inflates `σ²_b`, so every row is an
+**upper** bound — the bias runs in the safe direction.
+
+**(b) The divisibility model, which has no `Q` limit.** A function of the odd part that is
+additive over prime factors is `Xβ` with `X[:,p] = 1{p | N}`. `XᵀX` was computed analytically —
+`#{n ≤ 52999 : p_i p_j | n} − #{n < 6000 : …}` — so no `47000 × 5132` matrix was ever formed;
+the normal equations were solved directly, with a permutation null of 24 shuffles at each cutoff:
+
+| prime cutoff `P` | columns | `R²` | permutation 95% | |
+|---|---|---|---|---|
+| 200 | 45 | 0.0001 | 0.0013 | at the null |
+| 2000 | 302 | 0.0039 | 0.0073 | at the null |
+| 20000 | 2261 | 0.0408 | 0.0511 | at the null |
+| 50000 | 5132 | 0.1056 | 0.1136 | at the null |
+
+The `R²` that appears at large `P` is exactly `columns/M` — pure overfitting. After the null,
+**the divisibility structure explains nothing at any resolution**.
+
+**(c) A bound that does not care what `f` is.** A deterministic `f` can only give `c(2) < 0`
+through its `v_2` dependence (§5.14a), and if the rest of the field is white across `N`, then
+`c(2^m) = w ρ_m` where `ρ_m` is the autocorrelation of `f` in `v_2` and `w = Var(f)/Var(ε)`.
+An autocorrelation sequence must be positive semidefinite, so `ρ = c/w` is admissible only for
+`w` large enough to make the Toeplitz matrix PSD:
+
+```
+c(2)  = −0.1459 ± 0.0184   (M = 47000)
+c(4)  = −0.0866 ± 0.0110   (M = 20500)
+c(8)  = −0.0476 ± 0.0127   (M = 7250)
+```
+
+| lags used | `w_min` |
+|---|---|
+| `c(2)` only | 0.146 |
+| `c(2)`, `c(4)` | 0.254 |
+| `c(2)`, `c(4)`, `c(8)` | **0.334** |
+
+The three lags give `33%` (and `25–34%` under `±1σ` perturbations of the lags). So a deterministic
+component that reproduces `c(2)` cannot be a small correction: **it must carry a third of the
+variance.**
+
+**What the three together say.** (a) and (b) bound every *odd-part main effect* at `≤2%` at every
+resolution the data supports. (c) then forces any surviving `f` to be almost a **pure
+interaction**: `Var(m) ≤ 2%` while `Var(g) ≥ 33%`, i.e. `f(v,o)` varies with `v` at fixed `o` by
+a third of the field's variance while averaging to the same value for every `o`. That is a
+strange object. It is also no longer an *arithmetic* statement: `(v_2, odd)` determines `N`, so
+"a function of `v_2` and the odd part with no odd main effect" is just "the field has a large
+deterministic component", and the arithmetic content has drained out of it.
+
+**The one loose end that would notice it.** A deterministic third of the variance would make the
+field's own `sd` smaller than the pairing-noise prediction by `√0.67 = 0.82`. §5.5 T3 measures
+`0.85×` the naive reference and calls it "mildly sub-Poisson, we do not count this as evidence
+either way" — which is `0.82` to within the weight convention that moves that reference by `40%`.
+**So the hypothesis is not excluded, and the number that would test it is already quoted in §5.5
+as uninformative.** Making it informative needs the exact `sd` per class, which §5.9 shows must
+be computed per residue class, not globally.
 
 
 # 6. Refuted descriptions, and the shape of a mechanism
