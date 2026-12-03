@@ -1281,6 +1281,67 @@ necessary part of an explanation and not a sufficient one.
 decompositions of the *same* small-prime structure give effects differing by an order of
 magnitude, and no mechanism reconciles them.
 
+## 5.10.1b The allowed-subset mechanism, and how much of the memory it explains
+
+The `gcd(N,210) = 2` concentration of §5.10.1(b) has a specific candidate. For a composite modulus
+`Q` the primes that can enter `G(N)` are confined to the residues `a` with `(a,Q)=1` and
+`(N−a,Q)=1`, a fraction
+
+```
+f_Q(N) = ∏_{p|Q, p∤N} (p−2)/(p−1)
+```
+
+of the reduced residues, and **`G(N)` and `G(N+Q)` share this subset inside their common window**.
+So even a rigid total prime count leaves a first-order perturbation of `G` proportional to the
+deviation of the subset's mass. Define, for `Q = 210`,
+
+```
+Δ_A(N) = ( M_A(N) − f_210(N)·π(N/3, 2N/3) ) / sqrt( f_210(N)·π(N/3, 2N/3) )
+```
+
+with `M_A(N)` the count of primes `n ∈ [N/3, 2N/3]` satisfying `gcd(n(N−n), 210) = 1`. Measured
+on the `10^5`-point array:
+
+| quantity | value |
+|---|---|
+| `corr(ε, Δ_A)` | **−0.194** |
+| `corr(G/main, Δ_A)` | **+0.194** |
+| `R²` of `ε` on `Δ_A` | 0.038 |
+| lag-210 autocorrelation, before / after removing `Δ_A` | `+0.0645` → **`+0.0257`** |
+| lag-2310 autocorrelation, before / after | `+0.1168` → **`+0.0747`** |
+
+**The sign is the one the mechanism requires**: more allowed primes means a larger `G`, hence a
+smaller `ε` (negative correlation with `Δ_A`) and a *positive* autocorrelation between `ε(N)` and
+`ε(N+Q)`, since both are shifted the same way.
+
+**What this settles.** About **60%** of the lag-`210` memory, and `36%` of the lag-`2310`, is
+carried by the fluctuation of the allowed subset's mass. The remainder is accounted for neither
+here nor in §5.10.2 and is the open part.
+
+*(An earlier version of this test reported `corr = −0.048` and "no collapse". That was a bug: the
+`Δ_A` array was initialised to zero rather than NaN, so the `94%` of `N` that were not sampled
+entered as zeros and diluted every correlation by a factor of four.)*
+
+
+## 5.10.2 The same structure in two decompositions, and they disagree
+
+The small primes enter the field in two *different* ways, and the two do not agree in magnitude.
+
+**(i) The class decomposition of `N`.** Removing the mean of `eps` within classes of `N mod 210`
+reduces `c(2)` from `-0.1620` to `-0.1383`, i.e. by `0.024`, or `15%` of the effect. The class
+means themselves carry `0.61%` of the variance at `mod 210` and `1.39%` at `mod 2310` (§5.9).
+
+**(ii) The `omega` decomposition of the lag.** The autocorrelation of `eps` depends only on
+`omega_{2,3,5,7,11}(Delta)` and reaches `+0.107` at `omega = 5` (§5.10.1) — a `12 sigma` effect.
+
+**They disagree.** A `0.61%` class structure can account for an autocorrelation of at most `0.006`,
+not `0.065`. **But the two act on different length scales**: the memory has a coherence length
+`Delta N_c ~ 2×10^4` (§5.10.1(b)), while the class means are computed over the whole window. Over
+`2×10^5` the memory is averaged down by an order of magnitude, which is what the `0.61%` measures.
+So the disagreement is a **window effect**, not a contradiction — and §5.10.1b identifies the
+variable that is actually shared.
+
+
 ## 5.11 The zero-driven component, computed without a fit
 
 Earlier versions of §4.12 asked whether the zeros represent the field and answered no by

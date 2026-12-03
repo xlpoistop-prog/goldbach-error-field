@@ -34,15 +34,19 @@ def fQ(n):
         if n%p!=0: f*=(p-2)/(p-1)
     return f
 print("计算 Δ_A...")
-A=np.zeros(len(N))
-step=max(1,len(N)//6000)   # 抽样以省时间
-for i in range(0,len(N),step):
+piv=np.cumsum(sv.astype(np.int64))          # 素数个数的前缀
+A=np.full(len(N), np.nan)
+for i in range(len(N)):
     n=int(N[i]); lo=int(n//3); hi=int(2*n//3)
-    tot=int(np.sum(sv[lo:hi+1]))
-    if tot<50: A[i]=np.nan; continue
-    m=allowed_mass(n)
+    tot=int(piv[hi+1]-piv[lo])
+    if tot<50: continue
+    Na=n%Q; m=0
+    for a in units:
+        if gcd((Na-a)%Q,Q)!=1: continue
+        m+=int(pref[a][hi+1]-pref[a][lo])
     exp=fQ(n)*tot
-    A[i]= (m-exp)/np.sqrt(max(exp,1.0))
+    A[i]=(m-exp)/np.sqrt(max(exp,1.0))
+
 ok=np.isfinite(A)
 print(f"有效点 {ok.sum()}")
 z=(eps-eps.mean())/eps.std()
