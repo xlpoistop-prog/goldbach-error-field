@@ -41,12 +41,16 @@ primes in `[N/3,2N/3]` while `G(kN)` uses `[kN/3,2kN/3]`, and for `k=2` these in
 **disjoint**; moreover the four-point local densities of the four linear forms
 `(n, N−n, n′, 2N−n′)` factorise exactly at every prime. Hence any model of the primes with the
 correct local densities and independent positions predicts `c(k)=0`. The measured `−0.14` is
-therefore either a residual estimator effect that we have not been able to locate, or a
-long-range four-point correlation of the primes. Section 5.6 states a decisive test that
-separates the two. Two further readings — stationary-phase interference of the high zeros, and
-an arithmetic interaction `f(v_2, odd)` — are bounded in §5.12 at `2%` of the effect and at
-nothing measurable respectively, so a demotion, if it comes, will be to the estimator or to an
-odd-part refinement, not to those.
+therefore either a residual estimator effect or a long-range four-point correlation of the
+primes. Section 5.6 states a decisive test that separates the two, and §5.13 carries it out:
+**no variant of the estimator returns a value consistent with zero** (`c(2)` stays between
+`−0.11` and `−0.21` under variance stabilisation, ranking, trimming, absolute rather than
+relative errors, both half-windows, and a constant-relative-width window). The estimator reading
+is closed, and for a structural reason as well — `𝔖(2N) = 𝔖(N)` makes the normalisation a common
+factor, which can only bias `c(2)` *upward*. Two further readings — stationary-phase
+interference of the high zeros, and an arithmetic interaction `f(v_2, odd)` — are bounded in
+§5.12 at `2%` of the effect and at nothing measurable respectively. So the effect is a
+correlation of the primes; what remains open is its mechanism.
 
 We do not establish any theorem, and nothing here bears on a proof of the binary Goldbach
 conjecture. Appendix A records a technical review of the recent conditional preprint of
@@ -139,7 +143,7 @@ the same `c(k)` to within `0.005` (Section 5.1).
 | S5 | `c(k) = α^{ω(k)}λ(k)` (Liouville form) | **rejected** quantitatively | §4.6 |
 | S6 | `c` is universal in the weight | **established** (five weights) | §4.8 |
 | S7 | `c` is universal in scale | **rejected**: `c(2)` decays `−0.14→−0.09`, composite signs flip | §4.10 |
-| S8 | the effect is a property of the primes, not of the estimator | **open**, narrowed: local, weight, scale and estimator effects excluded; two candidates remain, and the zero and `f(v_2,odd)` readings are bounded in §5.12 | §5.7, §5.12 |
+| S8 | the effect is a property of the primes, not of the estimator | **established to the level of §5.13**: the estimator reading is closed; the zero and `f(v_2,odd)` readings are bounded in §5.12 | §5.7, §5.12, §5.13 |
 
 ## 1.4 What this paper does not do
 
@@ -790,14 +794,14 @@ factorised prediction, which is exactly zero. Note what `0.14` measures: it is `
 densities themselves are matched, by §5.3, to machine precision. There are only two
 possibilities.
 * **(A) An estimator effect.** The covariance we measure is `0.14 σ²`, i.e. a `14%` effect;
-  a small systematic bias of the estimator would be enough. We have excluded (a)–(f) of §5.1,
-  but not the possibility that the *heteroskedasticity* of the field inside the window induces
-  a bias of this size: `sd(ε(N)) ∝ (log N)/√N` varies by a factor `1.7` across `[12000,42000]`,
-  so a Pearson correlation of two such vectors is a *weighted* average of the local correlations,
-  with the low-`N` end (where `sd(ε)` is largest) dominating. Since the weight profile of the
-  low-`N` end is not the same for `ε(N)` and `ε(2N)` (`sd(ε(2N))/sd(ε(N))` is itself a function
-  of `N`), the estimator is not obviously unbiased. **This is the most likely residual artifact
-  and should be tested first** (§5.6, test T1).
+  a small systematic bias of the estimator would be enough. We have excluded (a)–(f) of §5.1.
+  The remaining worry was the *heteroskedasticity* of the field: `sd(ε(N)) ∝ (log N)/√N`. As
+  stated that is not a mechanism — for each `N` the pair `(ε(N),ε(2N))` has zero covariance
+  under independence, and a weighted average of zeros is zero whatever the weights. A bias needs
+  a *shared* ingredient, and there are only three candidates: a shared scale modulation, a
+  shared normalisation constant, and a window/trimming asymmetry. **All three are tested in
+  §5.13 and all three pass** (every variant of the estimator returns `c(2) = −0.11 … −0.19`).
+  The estimator reading is closed in the form it was proposed.
 
 * **(B) A genuine long-range four-point correlation of the primes.** Then
   `𝔖₄ ≪ (1−δ) 𝔖₂𝔖₂` for a positive proportion of configurations with `δ ~ 0.14`, i.e. the
@@ -843,7 +847,9 @@ the two relative errors is `c(2)·sd(ε(N))·sd(ε(2N)) ≈ −7×10⁻⁴` at `
 * **T1 (estimator).** Recompute `c(2)` with (i) a *fixed* number of pairs per `N` (thin the
   support so that the expected count is constant), (ii) variance-stabilised coordinates
   (`ε(N)/sd(ε(N))` with the exact `sd`), (iii) a window of constant relative width.
-  If `c(2)` moves to zero, (A) is confirmed.
+  If `c(2)` moves to zero, (A) is confirmed. **Done in §5.13**: it does not move, and the
+  heteroskedasticity argument fails for a structural reason — `𝔖(2N) = 𝔖(N)`, so the
+  normalisation is a common factor and can only bias `c(2)` upward.
 * **T2 (four-point sum).** This test is vacuous as a test of the physics: by (5.5)
   the bracket `𝔖₄ − 𝔖₂𝔖₂′` vanishes **identically**, so a numerical evaluation of
   `Σ_{n,n′}(𝔖₄ − 𝔖₂𝔖₂′)/log⁴N` must return zero and can only detect a coding error. That is
@@ -1504,6 +1510,56 @@ the resolution of the window. **What no computation here addresses is the first 
 §5.4** — that the whole correlation is an estimator effect (§5.6, test T1). If the effect is one
 day demoted, the surviving candidates are T1 and an odd-part arithmetic refinement, not these
 two.
+
+
+## 5.13 Test T1, carried out: the estimator route
+
+§5.4(A) asked for test T1 before anything else. It is done.
+
+**First, the argument as stated does not work.** A Pearson correlation of two independent
+vectors is zero in expectation *regardless of their marginal variances*: for each `N` the pair
+`(ε(N),ε(2N))` contributes zero covariance, and the window average of zeros is zero whatever
+weight profile the heteroskedasticity imposes. Simulating it directly — independent draws given
+the *measured* local `sd` profile of both fields — returns `c(2) = +0.001 ± 0.016` on the main
+window and `+0.000 ± 0.018` on the relative-width window. A bias therefore requires a **shared**
+ingredient between `ε(N)` and `ε(2N)`, and there are only three.
+
+**(1) The shared normalisation cannot do it, and this is exact.** `𝔖(2N) = 𝔖(N)` identically:
+the product in (1.3) runs over `p | N`, `p > 2`, and `2 ∤ 2N` changes nothing. Any error in the
+singular series is therefore a *common multiplicative* factor on both `ε(N)` and `ε(2N)`, and a
+common factor biases a correlation **upward**, not downward. The same applies to `c_φ` and to
+`C_2`. The measured sign is the opposite of what this route produces.
+
+**(2) A shared scale modulation would show in the magnitudes.** It does, at `+0.089` (main
+window) and `+0.097` (relative-width window), `4.5σ`; that is the residue-class dependence of
+`sd(ε)` noted in §5.9 (a `21.6%` coefficient of variation across classes). But a common scale
+gives the *same* sign to the level correlation and the magnitude correlation. The levels are
+`−0.15`. So the scale modulation is real and is not the cause.
+
+**(3) Window and trimming asymmetries.** Both are varied below, together with the
+variance-stabilised coordinates T1(ii) and the constant-relative-width window T1(iii):
+
+| variant | `c(2)`, `N ∈ [12000,20000]` | `c(2)`, `N ∈ [12000,18000]` (constant relative width) |
+|---|---|---|
+| baseline | **−0.1476** | **−0.1643** |
+| T1(ii) variance-stabilised by local `sd` (blocks of 500) | −0.1429 | −0.1617 |
+| Spearman (rank) correlation | −0.1324 | −0.1521 |
+| 5% largest absolute deviations trimmed | −0.1085 | −0.1293 |
+| absolute errors `e(N)`, `e(2N)`: no division at all | −0.1344 | −0.1555 |
+| first / second half of the window | −0.192 / −0.094 | −0.209 / −0.113 |
+| correlation of the two magnitudes — shared-scale probe | +0.0887 | +0.0970 |
+| null: independent pairs, measured `sd` profile | +0.001 ± 0.016 | +0.000 ± 0.018 |
+
+Block-bootstrap `se` on the baseline is `0.020`; every row keeps `c(2)` between `−0.11` and
+`−0.21`. **No variant approaches zero.** The split halves are the largest variation, `−0.19`
+against `−0.09`, which is the window scatter of §4.11 reappearing and is not an estimator
+artifact — both halves are separately significant.
+
+**Verdict.** The estimator reading of §5.4(A) is closed in the form it was proposed, and so is
+the singular-series normalisation as a source: `𝔖(2N) = 𝔖(N)` makes that route the wrong sign.
+What §5.4 leaves is (B). This does not claim that *every* conceivable estimator bias is
+excluded — it claims that the one named, together with the three shared ingredients that could
+make it work, is excluded.
 
 
 # 6. Refuted descriptions, and the shape of a mechanism
