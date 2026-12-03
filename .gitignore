@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 *.npz
 *.npy
+!cmw_12000_*.npy
 out/
 .ipynb_checkpoints/
 .DS_Store
