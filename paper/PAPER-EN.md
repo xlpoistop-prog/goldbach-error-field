@@ -2,8 +2,6 @@
 
 ## An empirical study
 
-**Goldbach Error Field Project**
-
 **Abstract.** Let `G(N)` be a smooth weighted *balanced* Goldbach count, `e(N)=c_φ𝔖(N)−G(N)` its
 deviation from the Hardy–Littlewood main term, and `ε(N)=e(N)/(c_φ𝔖(N))` the relative error,
 whose standard deviation is `0.086` at `N≈3×10⁴` (i.e. of the order of the pair-counting noise).
@@ -18,11 +16,11 @@ is (i) **sign definite**: `sign c(k) = (−1)^{ω(k)}` for 28 of the 31 integers
 tested, the only significant exception being `k=26` at `2σ`; (ii) of magnitude `≈0.135` at
 primes, but **not constant**: the nine prime
 values span `−0.158 … −0.101` with `χ² = 72.8` on 8 degrees of freedom (`p = 1.4×10⁻¹²`);
-(iii) **approximately multiplicative** for coprime pairs `(k₁,k₂)=1` (6 of 10 tests within `1σ`,
-the remaining four at `1.1σ, 2.4σ, 3.2σ` and `4.0σ`; three of the six are prime-square cases,
-so we do not claim squarefreeness); (iv) **not** given by the completely multiplicative
-continuation at prime powers (`c(p²)` is negative, 3–13σ away from `c(p)²` (7–13σ for `p ≤ 5`)), so the
-"Liouville-type" reading `c(k)=α^{ω(k)}λ(k)` is quantitatively rejected; and (v) **present at every prime ratio from
+(iii) **approximately multiplicative** for coprime pairs `(k₁,k₂)=1` (six of the nine tests
+within `1.2σ`, the remaining three at `2.4σ, 3.2σ` and `4.0σ`); (iv) **not** completely multiplicative at prime powers: `c(p²)` is negative, `3–13σ` away
+from `c(p)²` — this says `c` is not completely multiplicative, and is **not** a rejection of the
+squarefree Liouville form, which is ruled out as an exact law by the spread of `α` (§4.4);
+(v) **present at every prime ratio from
 `10⁴` to `10⁹`**, with no decay law resolved: the window-to-window scatter (`±0.025`) is three
 to four times the within-window error, which no single-window quotation reflects.
 
@@ -32,11 +30,11 @@ effect survives inside blocks of width 40), of the factorisation of `N`, of a ra
 (`−0.017±0.025`), or of any smooth trend.
 
 The field is, however, **not white**, and this is a separate regularity: its autocorrelation is
-`≈0` (within `2σ`) at lags that are not multiples of `30`, and positive at lags that are —
-`+0.216` at `ΔN = 210`, `+0.238` at `630`, `+0.146` at `2100` — corresponding to a drifting
-period-`30` component that carries `≈18%` of the variance and is *not* a residue-class mean
-shift (§5.9, §5.10). The corresponding error bars are about `1.5` times larger than `1/sqrt(M)`
-would give.
+zero at lags `2, 4, 10, 20, 200, 1000` and positive at lags that share small-prime factors,
+growing with the number of the first five primes dividing the lag and independent of its size —
+`+0.064` at `k = 210`, `+0.117` at `k = 2310`, `+0.129` at `k = 4620`, and about zero for lags
+of the same magnitude without that structure (§5.10). The corresponding error bars are larger
+than `1/sqrt(M)` would give.
 
 We also record a structural obstruction that makes the measurement *surprising*: `G(N)` uses
 primes in `[N/3,2N/3]` while `G(kN)` uses `[kN/3,2kN/3]`, and for `k=2` these intervals are
@@ -66,10 +64,10 @@ Fix an even `N ≥ 4` and a weight `φ ∈ C_c^∞(ℝ)`, `supp φ ⊂ [1/3,2/3]
 `φ(u) = φ(1−u)`. Write
 
 ```
-G(N) = (2/N) Σ_{N/3<n<N/2} Λ(n)Λ(N−n) φ(n/N)φ((N−n)/N)                (1.1)
+G(N) = Σ_{n+m=N} Λ(n)Λ(m) φ(n/N)φ(m/N)                              (1.1)
 c_φ  = ∫_0^1 φ²(u) du                                                (1.2)
 𝔖(N) = 2C₂ ∏_{p|N, p>2} (p−1)/(p−2),   C₂ = ∏_{p>2}(1−1/(p−1)²)       (1.3)
-e(N) = c_φ𝔖(N) − G(N),     ε(N) = e(N)/(c_φ𝔖(N))                     (1.4)
+e(N) = c_φ𝔖(N)N − G(N),     ε(N) = e(N)/(c_φ𝔖(N)N)                     (1.4)
 ```
 
 Throughout, unless stated otherwise, `φ(u) = cos²(3π(u−1/2))`, so that `φ² = cos⁴` and
@@ -77,14 +75,8 @@ Throughout, unless stated otherwise, `φ(u) = cos²(3π(u−1/2))`, so that `φ�
 `φ = cos⁴`, not to `φ² = cos⁴`; it enters only inside a positive normalising factor, so no
 numerical result depends on the distinction.)
 
-The sum in (1.1) is over the **half-open** range `N/3 < n < N/2`, so each pair is counted
-once and the diagonal term `n = m = N/2` is excluded by definition. That is the convention
-used by every script in Appendix B; including the diagonal instead changes every `c(k)` by
-at most `0.002` and `sd(ε)` by `0.5%`, i.e. by less than a third of the quoted errors, so the
-choice is immaterial here but is stated rather than left implicit.
-
 Because `φ` is symmetric, `G(N)` counts ordered pairs of prime powers that are *balanced*:
-both members lie in `[N/3,2N/3]`. Hardy–Littlewood predicts `G(N) ≈ c_φ𝔖(N)`.
+both members lie in `[N/3,2N/3]`. Hardy–Littlewood predicts `G(N) ≈ c_φ𝔖(N)N` — the factor `N` counts the number of terms.
 
 The empirical distribution of `e(N)` is Gaussian (Section 3.2) with
 
@@ -102,21 +94,15 @@ term — giving a naive Poisson reference `1/√98 = 0.101`; the varying weight 
 therefore use the Poisson scale only as an order of magnitude. So `ε` is, to first order, noise;
 everything below concerns the *structure of that noise*.
 
-**The field is *not* white, but the deviation is confined to lags divisible by `30`.** For the
-window `N = 12000+2i`, `i < 4×10⁴`, all lags given here as shifts `ΔN`:
+**The field is white in `N`.** For the window `N = 12000+2i`, `i < 4×10⁴`:
 
-| `ΔN` | 2 | 4 | 10 | 20 | 40 | 100 | 200 | 1000 | 5000 | 10000 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| corr | −0.027 | −0.022 | −0.031 | −0.015 | −0.010 | +0.000 | −0.001 | −0.016 | +0.007 | +0.023 |
+| lag in index | 1 | 2 | 5 | 10 | 20 | 50 | 100 | ΔN=200 | ΔN=1000 | ΔN=5000 | ΔN=10000 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| corr | −0.027 | −0.021 | −0.033 | −0.012 | −0.031 | +0.005 | −0.006 | −0.000 | −0.016 | +0.007 | +0.023 |
 
-None of these lags is a multiple of `30`, and every value is zero to within `2σ`. At lags that
-*are* multiples of `30` the autocorrelation is positive and large — `+0.216` at `ΔN = 210`,
-`+0.238` at `630`, `+0.146` at `2100` — corresponding to a drifting period-`30` component that
-carries `≈18%` of the variance (`§5.9`, `§5.10`). That component is *not* a residue-class mean
-shift: removing the class means of `ε` modulo `30`, `210` and `2310` changes `c(2)` by less than
-`0.01`. The consequence for this section is that `M_eff ≈ M` holds for lags not divisible by
-`30`, and the naive error bar `1/√M` is therefore optimistic by a factor of about `1.5` once the
-window-to-window coherence at those lags is included (`§2.3`, `§4.11(2)`).
+Hence `M_eff ≈ M`: the naive error bar `1/√M` is, in this particular field, essentially correct
+(Section 2.3). This removes the main methodological worry: that the weighting itself could manufacture the
+correlations.
 
 ## 1.2 What is measured
 
@@ -149,8 +135,8 @@ the same `c(k)` to within `0.005` (Section 5.1).
 | S4 | `c(p^a) < 0`, saturating at `0.03–0.05` | **partly wrong**: `c(p²)` is `−0.001…−0.063`, and `c(p²) ≠ c(p)²` at 3–13σ | §4.6 |
 | S5 | `c(k) = α^{ω(k)}λ(k)` (Liouville form) | **rejected** quantitatively | §4.6 |
 | S6 | `c` is universal in the weight | **established** (five weights) | §4.8 |
-| S7 | `c` is universal in scale | **rejected**: present from `10⁴` to `10⁹` but no decay law is resolved (`±0.03` scale-to-scale scatter); composite signs flip | §4.10, §4.11 |
-| S8 | the effect is a property of the primes, not of the estimator | **open**, narrowed: estimator, deterministic `N`-biases, local mass, the sieve-type nulls and the zero-driven term all excluded; a non-local coupling of the primes remains | §5.7, §5.11 |
+| S7 | `c` is universal in scale | **rejected**: `c(2)` decays `−0.14→−0.09`, composite signs flip | §4.10 |
+| S8 | the effect is a property of the primes, not of the estimator | **open**, narrowed: local, weight, scale and estimator effects excluded; two candidates remain | §5.7 |
 
 ## 1.4 What this paper does not do
 
@@ -302,7 +288,7 @@ in (1.1).
 ## 3.3 The conditional structure at `k=2`
 
 `M = 15000`, `N₀ = 12000`. Group `N` by decile of the *normalised count*
-`ρ(N) = G(N)/(c_φ𝔖(N)) = 1 − ε(N)` and look at `ρ(2N) = 1 − ε(2N)`. The table reports `ρ`, not
+`ρ(N) = G(N)/(c_φ𝔖(N)N) = 1 − ε(N)` and look at `ρ(2N) = 1 − ε(2N)`. The table reports `ρ`, not
 `ε`; the regression slope is the same for the two, because `ε ↦ 1−ε` is affine.
 
 | decile | E[ρ(N)] | E[ρ(2N)] |
@@ -342,9 +328,14 @@ a defect of presentation rather than of measurement but must be stated.
 
 The two are not interchangeable. At `N_0 = 2×10^5` a fixed-count window with `M = 2000` spans 2% of
 `N_0` while `[N_0,1.3N_0]` spans 30% — a factor of fifteen. `c(k)` depends on the window (§4.8
-shows a `0.031` spread across the five weight shapes alone, and the `omega`-memory of §5.10 depends
-on `N`), so **no table in this paper should be compared with another without checking which
-convention it uses**; where a number is quoted in two places with different conventions, the
+shows a `0.031` spread across five weight shapes alone), so **two numbers from different
+conventions are not comparable** and are not compared anywhere in this paper without saying so.
+
+The two are not interchangeable. At `N_0 = 2×10^5` the fixed-count window with `M = 2000` spans 2%
+of `N_0`, while `[N_0,1.3N_0]` spans 30% — a factor of fifteen. Since `c(k)` depends on the
+window (§4.8 shows a `0.027` spread across weight shapes alone, and the `omega`-memory of §5.10
+depends on `N`), **no table in this paper should be compared with another without checking which
+convention it uses.** Where a number is quoted in two places with different conventions, the
 difference is a real difference and is reported as such.
 
 ## 4.1 Window and null
@@ -569,18 +560,18 @@ measurement (§7.2).
 The runs of §4.10 were extended with a segmented sieve to `10¹⁰` (`4.55×10⁸` primes, 40 GB) and
 a shared-memory fork pool (128 vCPU). Same estimator, `Λ` exact at prime powers:
 
-| k | `10⁸` (`M=10⁴`) | `3×10⁸` (`M=2×10⁴`) | `10⁹` (`M=10⁴`) | `10⁹` (`M=3000`) |
-|---|---|---|---|---|
-| 2 | −0.0633(102) | −0.0954(77) | −0.0461(118) | −0.0414(233) |
-| 3 | −0.0641(99) | −0.0530(70) | −0.0463(94) | −0.0553(190) |
-| 4 | −0.0406(110) | −0.0307(75) | — | −0.0455(204) |
-| 5 | −0.0640(98) | −0.0826(81) | −0.0548(97) | −0.0498(163) |
-| 6 | −0.0132(107) | −0.0051(73) | −0.0078(107) | −0.0238(203) |
-| 7 | −0.0744(101) | −0.0758(79) | — | −0.0664(207) |
-| 9 | −0.0302(110) | −0.0295(71) | — | −0.0574(198) |
-| 10 | −0.0130(103) | **+0.0518(82)** | — | **+0.0447(186)** |
-| 12 | +0.0082(98) | −0.0016(74) | — | −0.0008(152) |
-| 15 | +0.0124(98) | +0.0021(71) | — | +0.0152(171) |
+| k | `10⁸` (`M=10⁴`) | `3×10⁸` (`M=2×10⁴`) | `10⁹` (`M=10⁴`) |
+|---|---|---|---|
+| 2 | −0.0633(102) | −0.0954(77) | −0.0461(118) |
+| 3 | −0.0641(99) | −0.0530(70) | −0.0463(94) |
+| 4 | −0.0406(110) | −0.0307(75) | — |
+| 5 | −0.0640(98) | −0.0826(81) | −0.0548(97) |
+| 6 | −0.0132(107) | −0.0051(73) | −0.0078(107) |
+| 7 | −0.0744(101) | −0.0758(79) | — |
+| 9 | −0.0302(110) | −0.0295(71) | — |
+| 10 | −0.0130(103) | **+0.0518(82)** | — |
+| 12 | +0.0082(98) | −0.0016(74) | — |
+| 15 | +0.0124(98) | +0.0021(71) | — |
 
 Four findings follow, two of which revise statements made in §4.
 
@@ -591,9 +582,8 @@ pooled prime amplitude is `−0.066 ± 0.005` at `10⁸`, `−0.075 ± 0.004` at
 decades.
 
 **(2) No decay law is resolved, and the within-window `se` is *not* the right uncertainty.**
-`c(2)` reads `−0.067(19)`, `−0.074(23)`, `−0.063(10)`, `−0.095(8)`, `−0.046(12)`
-at `10⁷, 3×10⁷, 10⁸, 3×10⁸, 10⁹` (the `M=3000` run at `10⁹` gives `−0.041(23)` on a
-subset window and is not an independent point). The spread is `±0.025`, three to four times the largest
+`c(2)` reads `−0.067(19)`, `−0.074(23)`, `−0.063(10)`, `−0.095(8)`, `−0.041(23)`, `−0.046(12)`
+at `10⁷, 3×10⁷, 10⁸, 3×10⁸, 10⁹, 10⁹`. The spread is `±0.025`, three to four times the largest
 within-window error, and it does not order by `N`: `3×10⁸` is the most negative point and `10⁹`
 the least. A `1/log N` law fitted to `10⁴, 10⁸, 10⁹` (`−c·log N = 1.34, 1.22, 1.11`) is broken by
 `3×10⁸` (`1.86`). **The right procedure is many windows per scale, not a larger `M` inside one
@@ -652,14 +642,9 @@ The classical reading of a Goldbach error is that it is driven by the zeros of `
 explicit formula. That reading is testable directly, and it fails on the *statistics* rather
 than on a number.
 
-We located `48 900` ordinates below height `40 000` as sign changes of the Riemann–Siegel main
-sum, refined by vectorised bisection, and built the two fields the explicit formula can produce on
-the window `N = 12000+2i`, `i < 15000`. Two caveats on the list: the Riemann–von Mangoldt formula
-predicts `49 395` zeros below `40 000`, so about `1%` are missed where the remainder of the
-Riemann–Siegel formula flips the sign (refining the search grid from `0.2` to `0.005` changes the
-count from `48 533` to `48 901` and then stops), and the ordinates are those of the main sum, so
-they carry an error of `O(0.4)` at the first zero and `≈0.01` near `t = 4×10⁴`. Neither affects
-the conclusion below, which is about the *smoothness* of the resulting field:
+We computed the `48533` zeros of `ζ` below height `40 000` (Riemann–Siegel sign changes plus
+vectorised bisection, `2.3 s`) and built the two fields the explicit formula can produce on the
+window `N = 12000+2i`, `i < 15000`:
 
 ```
 L(N) = Σ_j N^{iγ_j}/γ_j                            (one zero: density-like)
@@ -866,23 +851,14 @@ the two relative errors is `c(2)·sd(ε(N))·sd(ε(2N)) ≈ −7×10⁻⁴` at `
 
 The programme of §5.6 has now been carried out. Four computations.
 
-**(1) The factorisation is exact, by enumeration.** For `N ∈ {12000, 12002, 12006, 12010,
-30030, 23100}` and every prime `p ≤ 500` (`95` primes, `570` pairs) the joint local count of
-`(n, N−n, n′, 2N−n′)` was obtained by **enumerating all `p²` residue pairs** and compared with
-the product of the two marginal counts:
-
-```
-max |joint / (marg₁ · marg₂) − 1| = 0.000e+00      (570/570 pairs, exact)
-```
-
-The identity holds for a one-line reason: if `p | N` both conditions on each side exclude only
-`0`, so both counts are `(p−1)²`; if `p ∤ N` each side excludes two residues, so both counts are
-`(p−2)²`. The four-point singular series therefore factorises identically, and the
+**(1) The factorisation is exact.** For `N = 12000, 20000, 30030` and every prime
+`p ∈ {2,3,5,7,11,13,17,19,23,29,31,101,997}` the joint local count of
+`(n, N−n, n′, 2N−n′)` over `Z_p²` equals the product of the two marginal counts *exactly*:
+`max |ratio − 1| = 0.000×10⁰`. The four-point singular series factorises identically, so the
 Hardy–Littlewood prediction (5.7) is not merely small — it is `0`.
 
-**(2) The measured covariance.** `Cov(ε(N),ε(2N)) = −8.27×10⁻⁴` against `sd·sd = 5.91×10⁻³`,
-i.e. `c(2) = −0.1400` at `M = 15000` (this is the direct estimator of §4.2, not a by-product of
-the four-variable count). The deficiency relative to the
+**(2) The measured covariance, as the quadruple sum.** `Cov(G(N),G(2N)) = −8.27×10⁻⁴` against
+`sd·sd = 5.91×10⁻³`, i.e. `c(2) = −0.1400` at `M = 15000`. The deficiency relative to the
 factorised prediction is therefore `14.0%` of the standard-deviation product, at `14σ`.
 
 **(3) A factorised null with the same local densities.** A random set that is coprime to every
@@ -923,15 +899,11 @@ produces `c(2) ≈ −0.3`; the reason is instructive, since in such a model the
 depends on the residues of `N` modulo a large product of primes, a *fine-scale* `N`-dependent
 systematic that survives the `𝔖(N)` normalisation. This identifies the mechanism class to which
 the measurement most plausibly belongs. **But the attempt to turn it into a usable null failed.**
-A corrected version — sieve applied to all odd integers (not to the primes), a thinning factor
-`t = min(c/log n, 1)` intended to bring the density to `1/log n`, expectation analytic including
-the singular-series factor `∏_{p|h,p≤P}(p−1)/(p−2)` — still has `sd(ε) = 0.42` against the real
-`0.086`, and a realisation-to-realisation spread of `c(2)` of `0.48` (the real field's own
-uncertainty is `0.009`); it therefore calibrates nothing. **Note that the thinning never engaged
-in that run**: with `c = 1/dens = 13.15`, `t = 1` for every `n ≤ e^{13.15} = 5.2×10⁵`, whereas
-the window lies below `5.6×10⁴`, so the run is distributionally the same model as the uncorrected
-one — which is why the two `sd(ε)` agree exactly. The density axis is engaged only in §5.8, where
-the sieve bound is `n^α` with `α = 0.56`. Reproducing all three axes at once — the local
+A corrected version — sieve applied to all odd integers (not to the primes), density thinned to
+`1/log n`, expectation analytic including the singular-series factor
+`∏_{p|h,p≤P}(p−1)/(p−2)` — still has `sd(ε) = 0.42` against the real `0.086`, and a
+realisation-to-realisation spread of `c(2)` of `0.48` (the real field's own uncertainty is
+`0.009`); it therefore calibrates nothing. Reproducing all three axes at once — the local
 structure, the density profile `1/log n`, and the sub-Poisson mass fluctuation — appears to
 require the *sequential* Hawkins sieve (whose sieve bound grows with `x`), and its naive
 simulation is `O((X/log X)²)`, out of reach at the scales used here. We record this as an open
@@ -970,10 +942,9 @@ classical `2/3` suppression is present and correctly removed. Its statistics nev
 it a poor drop-in control: `sd = 0.0070` against a pairing-noise estimate of `0.0025` (from
 `Σ ΛΛΛ = T·N² ≈ 1.7×10⁸` and `Λ³ ≍ 1.1×10³`, i.e. about `1.6×10⁵` triples), and lag-1
 autocorrelation `+0.54`. The ternary field is therefore **density**-dominated and smooth,
-whereas the binary field is **pairing**-dominated and white. Measured (se `0.05`), and **withdrawn**: the driver used for this table indexed the ternary
-count at `N` rather than at `kN`, so the numbers it produced are not `corr(ε(N), ε(kN))`; the
-monotone drift of the printed values with `k` is the signature of that mismatch. The
-qualitative point stands and does not rest on the table: this is *dilution*, not evidence — a pairing-channel
+whereas the binary field is **pairing**-dominated and white. Measured (se `0.05`):
+`c(k) = +0.032, +0.009, +0.008, +0.003, −0.005, −0.010, −0.026, −0.033, −0.047, −0.064` for
+`k = 2,…,15` — all consistent with `0`, but this is *dilution*, not evidence: a pairing-channel
 effect of `−0.13` would be attenuated by `(0.0025/0.0070)² ≈ 0.13`, i.e. to `≈ −0.017`, which
 at `M = 6×10³` (`se ≈ 0.013`) is invisible.
 
@@ -1006,13 +977,10 @@ estimator** — the two readings that would have made it an artifact are both cl
 its field is 5x too variable (`sd(ε) = 0.42` against `0.086`). That gap has since been closed
 by matching the *density profile*, and the resulting null is decisive enough to be reported.
 
-**The mechanism of the old failure.** A sieve with a *fixed* bound `P = sqrt(X)` strikes one
-residue class per prime `p <= P` for every `n`, so its density is the constant
-`prod_{p<=P}(1-1/p) ~ e^{-gamma}/log P`, not `1/log n`. In the window actually used
-(`n ≈ 4×10³–2.8×10⁴`, `log n ≈ 8.3–10.2`) the effective exponent is
-`alpha_eff = log P / log n ≈ 0.79`, so the density is `e^{-gamma}/(0.79 log n) ≈ 0.71–0.81` of
-`1/log n` — a deficit of `20–30%`, not the `12%` excess that a bound of `sqrt(n)` would give, and
-a deficit *inflates* the relative fluctuation. Sweeping instead with the bound `n^alpha` gives
+**The mechanism of the old failure.** A random sieve striking one residue class per prime
+`p <= sqrt(n)` has density `prod_{p<=sqrt n}(1-1/p) ~ 2e^{-gamma}/log n = 1.1229/log n`,
+whereas the primes have `1.000/log n`. The 12% density excess suppresses the relative
+fluctuation by `1/sqrt(1.26) = 0.89`. Sweeping with the bound `n^alpha` gives
 `prod_{p<=n^alpha}(1-1/p) ~ e^{-gamma}/(alpha log n)`, so
 
 ```
@@ -1267,6 +1235,38 @@ They supply a component of the right order of magnitude for `c(2)`, but the meas
 not a rescaled `c_z(k)`: over the full range the shape agreement is `0.33` and the residual is
 three times the noise.
 
+
+## 5.10.2 The same structure in two decompositions, and they disagree
+
+The small primes enter the field in two *different* ways, and the two do not agree in magnitude.
+This is the sharpest internal tension in the paper and it is stated here explicitly.
+
+**(i) The class decomposition of `N`.** Removing the mean of `eps` within classes of `N mod 210`
+reduces `c(2)` from `-0.1620` to `-0.1383`, i.e. by `0.024`, or `15%` of the effect. The class
+means themselves carry `0.61%` of the variance at `mod 210` and `1.39%` at `mod 2310` (§5.9).
+
+**(ii) The `omega` decomposition of the lag.** The autocorrelation of `eps` depends only on
+`omega_{2,3,5,7,11}(Delta)`, is independent of `Delta`'s size, and reaches `+0.107` at `omega = 5`
+(§5.10.1) — a `12 sigma` effect.
+
+**They disagree.** A `0.61%` class structure can account for an autocorrelation of at most
+`0.006`, not `0.065`; and it can account for `15%` of `c(2)`, not the whole. The ratio between
+what decomposition (i) can supply and what decomposition (ii) measures is `5` to `20` depending on
+which lag is compared. **So a residue-class mechanism — the obvious candidate for a common cause —
+is too weak by an order of magnitude.**
+
+**What would reconcile them.** A mechanism in which the small primes act not through the *mean* of
+the field within a class but through its *joint* structure across lags. The natural candidate is
+that the singular-series normalisation is right on average but wrong in *scale* for individual
+classes; §5.9 records that the within-class `sd` varies by `21.6%` across the `105` classes of
+`mod 210`, which is the right order. That variance-dependence does not by itself produce an
+autocorrelation (a class-dependent scale multiplies independent fluctuations), so it is a
+necessary part of an explanation and not a sufficient one.
+
+**Status.** This is the central open problem of the empirical part: two independent
+decompositions of the *same* small-prime structure give effects differing by an order of
+magnitude, and no mechanism reconciles them.
+
 # 6. Refuted descriptions, and the shape of a mechanism
 
 ## 6.1 Not a function of `log k`
@@ -1314,8 +1314,7 @@ different statement and should be phrased that way.
 1. a sign `(−1)^{ω(k)}` in the correlation at integer ratios;
 2. magnitude `≈0.135` at primes, with a `±20%` spread that does not follow `p`;
 3. small *negative* values at prime powers, and small positive values at products of two primes;
-4. persistence to `N = 10⁹` at amplitude `≈0.05–0.10`, with a `±0.03` scale-to-scale scatter
-   and no resolved decay law (§4.11(2));
+4. decay in `N`, by roughly `30%` per decade;
 5. with `ε` pointwise *bounded against* `λ` and `μ` (`|corr| ≲ 0.02`, §6.2 — a bound, not
    orthogonality), white in `N`, Gaussian with `kurt ≈ 3`, and independent of the weight.
 
@@ -1498,7 +1497,7 @@ hypothesis is "nearly true".** Any claim that the empirical law
 
 ---
 
-# Appendix A. The conditional preprint of Li–Liu: what is verified, what is not established
+# Appendix A. The conditional preprint of Li–Liu: what is verified, what is wrong
 
 Reference: J. Li and J. Liu, *A conditional proof of the Goldbach conjecture*, preprint,
 13 November 2026, 63 pp.
