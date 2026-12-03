@@ -215,6 +215,19 @@ G(2N) = 2 Σ_{2N/3&lt;n&lt;N} Λ(n)Λ(2N−n) φ²(n/(2N)),   n, 2N−n ∈ [2N/
 其余（10 个）      −0.032            −0.059          −0.030</pre>
 <p><strong>结论。</strong>零点既不能被排除为贡献者，也不足以作为解释。它们给出 <code>c(2)</code> 的正确量级， 但实测 <code>c(k)</code> 不是 <code>c_z(k)</code> 的重新标度：全范围内形状一致只有 <code>0.33</code>，残差是噪声的三倍。</p>
 <hr/>
+<h2>5.10.1 记忆藏在哪里：三个无模型定位</h2>
+<p>在问&quot;什么机制能产生这个记忆&quot;之前，先用三个不用任何模型的诊断把它定位。三者都用同一份 <code>10⁵</code> 点的 <code>ε(N)</code> 数组，<code>N ∈ [12000, 211998]</code>。</p>
+<p><strong>(a) 功率谱。</strong> <code>|rfft(ε)|²</code> 在对应 <code>210</code> 倍数的频率上有尖线：</p>
+<table><thead><tr><th>滞后</th><th><code>f*</code></th><th><code>1/f*</code></th><th>峰/中位</th><th>宽度</th></tr></thead><tbody><tr><td>210</td><td><code>4.765×10⁻³</code></td><td><code>209.9</code></td><td><strong>17.6</strong></td><td>2 格（<code>Δf = 10⁻⁵</code>）</td></tr><tr><td>420</td><td><code>2.515×10⁻³</code></td><td><code>397.6</code></td><td>14.9</td><td>3 格</td></tr><tr><td>2310</td><td><code>4.600×10⁻⁴</code></td><td><code>2173.9</code></td><td>6.5</td><td>2 格</td></tr><tr><td>4620</td><td><code>3.700×10⁻⁴</code></td><td><code>2702.7</code></td><td>2.9</td><td>5 格</td></tr></tbody></table>
+<p>这些线宽在分辨率极限上，即它们是<strong>真正的窄带分量</strong>，不是宽带效应——这与本节早期版本的 说法相反。<strong>但每条线只占全谱功率的 <code>0.015%</code>（滞后 210）和 <code>0.006%</code>（滞后 2310）。</strong>绝大部分 功率集中在短周期上——<code>60, 15, 8.4, 26, 28, 44</code>（<code>N</code> 单位）——即小素数，而那个背景正是 滞后 <code>2, 10, 30</code> 处自相关接近零的原因。</p>
+<p><strong>(b) 切片与剩余类。</strong> 五个等宽切片上的滞后-<code>210</code> 自相关：</p>
+<table><thead><tr><th>切片</th><th><code>[12k,32k]</code></th><th><code>[60k,80k]</code></th><th><code>[120k,140k]</code></th><th><code>[150k,170k]</code></th><th><code>[180k,200k]</code></th></tr></thead><tbody><tr><td><code>corr</code></td><td>+0.068</td><td>+0.094</td><td>+0.032</td><td>+0.051</td><td>+0.064</td></tr></tbody></table>
+<p><strong>平坦：在 <code>N</code> 上不衰减，也没有阈值</strong>（早先&quot;<code>N ≈ 6000</code> 处有阈值&quot;的说法来自一个算 <code>c(210)</code> 而非 滞后-210 自相关的脚本，已撤回）。<code>m·210</code> 扫描在 <code>m = 100</code> 处衰减到零，即相关长度 <code>≈ 2×10⁴</code>。 把滞后-<code>210</code> 的对按 <code>gcd(N,210)</code> 分组：</p>
+<table><thead><tr><th><code>gcd(N,210)</code></th><th>2</th><th>6</th><th>10</th><th>14</th><th>30</th><th>42</th><th>70</th><th>210</th></tr></thead><tbody><tr><td>对数占比</td><td>45.7%</td><td>22.9%</td><td>11.4%</td><td>7.6%</td><td>5.7%</td><td>3.8%</td><td>1.9%</td><td>1.0%</td></tr><tr><td>组内 <code>corr</code></td><td><strong>+0.122</strong></td><td>+0.020</td><td>+0.022</td><td>+0.027</td><td>+0.007</td><td>+0.003</td><td>−0.026</td><td>−0.017</td></tr></tbody></table>
+<p><strong>记忆几乎全部由 <code>gcd = 2</code> 这一类携带</strong>——即 <code>𝔖(N)</code> 取最小值 <code>2C₂</code> 的那一类。</p>
+<p><strong>(c) 校准筛，同窗口。</strong> 在 <code>§5.8</code> 的 <code>α = 0.56</code> 筛上跑同样的滞后扫描（8 个种子，<code>M = 20000</code>， 与数据同窗口）：</p>
+<table><thead><tr><th>滞后</th><th>210</th><th>2310</th><th>3000</th><th>3500</th></tr></thead><tbody><tr><td>筛</td><td><code>+0.17 … +0.44</code></td><td><code>+0.25 … +0.44</code></td><td><code>+0.06 … +0.27</code></td><td><code>+0.00 … +0.22</code></td></tr><tr><td>数据</td><td>+0.069</td><td>+0.144</td><td>−0.033</td><td>−0.007</td></tr></tbody></table>
+<p><strong>筛复现了这个记忆，排序也一样（<code>2310 &gt; 210 &gt;&gt; 3000, 3500</code>），幅度是数据的 2–4 倍。</strong> 所以这个记忆<strong>不是素数特有的</strong>：任何&quot;每个小素数删掉一个剩余类&quot;的集合都有它。 把素数与筛区分开的是<strong>幅度</strong>（素数弱 2–4 倍）和<strong>相关长度</strong>（筛的记忆不随窗口衰减，素数的会）。</p>
 <h2>5.10.2 同一个结构在两种分解下，而两者不一致</h2>
 <p>小素数以<strong>两种不同方式</strong>进入这个场，而两者的量级对不上。这是全文最尖锐的内部矛盾，在此明写。</p>
 <p><strong>(i) <code>N</code> 的类分解。</strong>把 <code>ε</code> 按 <code>N mod 210</code> 的类去均值，<code>c(2)</code> 从 <code>−0.1620</code> 降到 <code>−0.1383</code>， 即降 <code>0.024</code>，占效应的 <code>15%</code>。类均值本身在 <code>mod 210</code> 上占 <code>0.61%</code> 方差、<code>mod 2310</code> 上占 <code>1.39%</code>（§5.9）。</p>

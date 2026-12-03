@@ -1142,7 +1142,62 @@ It does **not**, however, explain the autocorrelation: if `eps = delta(class) * 
 independent across `N`, then `E[eps(N) eps(N+210)] = delta^2 E[xi xi'] = 0`. The lag-`210`
 memory therefore remains unexplained even after the scale dependence is accounted for.
 
-## 5.10.1 The memory is not `210`, it is the small primes
+## 5.10.1 Where the memory lives: three model-free localisations
+
+Before asking what mechanism could produce the memory, three diagnostics locate it without any
+model. All use the same `10^5`-point array `eps(N)`, `N ∈ [12000, 211998]`.
+
+**(a) Power spectrum.** `|rfft(eps)|^2` has sharp lines at the frequencies corresponding to the
+multiples of `210`:
+
+| lag | `f*` | `1/f*` | peak / median | width |
+|---|---|---|---|---|
+| 210 | `4.765×10^-3` | `209.9` | **17.6** | 2 bins (`Δf = 10^-5`) |
+| 420 | `2.515×10^-3` | `397.6` | 14.9 | 3 bins |
+| 2310 | `4.600×10^-4` | `2173.9` | 6.5 | 2 bins |
+| 4620 | `3.700×10^-4` | `2702.7` | 2.9 | 5 bins |
+
+The lines are at the resolution limit, i.e. they are genuine narrow-band components, *not* a
+broadband effect — which is the opposite of what an earlier draft of this section said. **But each
+line carries only `0.015%` (lag 210) and `0.006%` (lag 2310) of the total spectral power.** The
+bulk of the power sits at short periods — `60, 15, 8.4, 26, 28, 44` in `N` units — i.e. in the
+small primes, and that background produces the near-zero autocorrelations at lags `2, 10, 30`.
+
+**(b) Slices and residues.** The lag-`210` autocorrelation over five equal slices,
+
+| slice | `[12k,32k]` | `[60k,80k]` | `[120k,140k]` | `[150k,170k]` | `[180k,200k]` |
+|---|---|---|---|---|---|
+| `corr` | +0.068 | +0.094 | +0.032 | +0.051 | +0.064 |
+
+is flat: **no decay in `N` and no threshold** (an earlier claim of a threshold near `N = 6000` came
+from a script that computed `c(210)`, not the lag-210 autocorrelation, and is withdrawn). The lag
+scan `m·210` decays to zero by `m = 100`, i.e. a correlation length `≈ 2×10^4`. Grouping the
+lag-`210` pairs by `gcd(N,210)`:
+
+| `gcd(N,210)` | 2 | 6 | 10 | 14 | 30 | 42 | 70 | 210 |
+|---|---|---|---|---|---|---|---|---|
+| share of pairs | 45.7% | 22.9% | 11.4% | 7.6% | 5.7% | 3.8% | 1.9% | 1.0% |
+| `corr` within | **+0.122** | +0.020 | +0.022 | +0.027 | +0.007 | +0.003 | -0.026 | -0.017 |
+
+The memory is carried almost entirely by the `gcd = 2` class — the class in which `S(N)` takes its
+minimum value `2C_2`.
+
+**(c) The calibrated sieve, same window.** The same lag scan on the `alpha = 0.56` sieve of §5.8
+(8 seeds, `M = 20000`, the data's window):
+
+| lag | 210 | 2310 | 3000 | 3500 |
+|---|---|---|---|---|
+| sieve | `+0.17 … +0.44` | `+0.25 … +0.44` | `+0.06 … +0.27` | `+0.00 … +0.22` |
+| data | +0.069 | +0.144 | -0.033 | -0.007 |
+
+**The sieve reproduces the memory, with the same ordering `2310 > 210 >> 3000, 3500`, at 2–4 times
+the amplitude.** So the memory is **not specific to the primes**: any set obtained by deleting one
+residue class per small prime has it. What distinguishes the primes is the *amplitude* (2–4 times
+weaker) and the *correlation length* (the sieve's memory does not decay with the window; the
+primes' does).
+
+
+### The lag table in full
 
 The first reading - that `210 = 2·3·5·7` is special - is wrong. Scanning lags that have the
 same *size* but different small-prime content separates the two possibilities (`M = 10^5`):

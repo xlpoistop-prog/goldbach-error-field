@@ -35,7 +35,7 @@ Ns=np.arange(N0,N0+2*M,2).astype(float)
 C1=np.array([C(int(N)) for N in Ns]); e=(main(Ns)-C1)/main(Ns)
 z=zs(e)
 out=[f"seed={SEED}"]
-for lag in (2,10,30,210,2310):
+for lag in (210,2310,3000,3500):
     k=int(lag//2)
     if k>=len(z): out.append(f"lag{lag}=NA"); continue
     out.append(f"lag{lag}={float((z[:-k]*z[k:]).mean()):+.4f}")
