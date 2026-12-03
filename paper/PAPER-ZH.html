@@ -162,7 +162,7 @@ G(2N) = 2 Σ_{2N/3&lt;n&lt;N} Λ(n)Λ(2N−n) φ²(n/(2N)),   n, 2N−n ∈ [2N/
 <p>实测的 <code>c(2) = −0.14</code> 只能是两种东西之一：</p>
 <p><strong>先说清 <code>0.14</code> 是什么：</strong>它是<em>标准差乘积</em> <code>sd(ε(N))·sd(ε(2N))</code> 的 <code>14%</code>， <strong>不是</strong>任何四点密度的 <code>14%</code>——密度本身由 §5.3 匹配到机器精度。</p>
 <p><strong>(A) 估计量伪影</strong> —— <code>ε</code> 的构造方式把两片耦合起来了； <strong>(B) 素数四点相关的真实长程缺陷</strong> —— &quot;局部密度 + 独立位置&quot;这个启发式在这里失效。</p>
-<p>§5.5 的对照逐一关闭 (A)。</p>
+<p>§5.5 的对照与 §5.12 的 T1 逐一关闭 (A)。</p>
 <h2>5.5 通过的对照</h2>
 <table><thead><tr><th>对照</th><th>结果</th><th>判定</th></tr></thead><tbody><tr><td>五种归一化</td><td><code>c(k)</code> 移动 ≤ 0.02</td><td>✓</td></tr><tr><td>五种权重形状</td><td><code>c(2) ∈ [−0.163,−0.132]</code></td><td>✓</td></tr><tr><td>块局域化到宽度 40</td><td><code>c(2) = −0.135</code></td><td>✓</td></tr><tr><td>被 <code>p ≤ 29</code> 整除、<code>ω(N)</code></td><td><code>R² = 0.0008</code></td><td>✓</td></tr><tr><td>因子分解函数检验</td><td><code>Var(ε(2N)−ε(N)) = 2.28σ²</code></td><td>✓</td></tr><tr><td>平移一个偶数</td><td><code>+0.038</code></td><td>✓</td></tr><tr><td>iid 随机素数（8 次抽取）</td><td><code>−0.017 ± 0.025</code></td><td>✓</td></tr><tr><td>分布</td><td>高斯，<code>kurt = 3.00</code></td><td>✓</td></tr><tr><td><code>N mod q</code>，<code>q ≤ 4620</code></td><td><strong>见 §5.9：这一条是错的</strong></td><td>✗</td></tr></tbody></table>
 <p>前八条都与&quot;效应是真的&quot;一致，且都不能解释它。<strong>最后一条曾被当作通过，§5.9 表明它不成立</strong> （<code>mod 210</code> 的余数类结构占方差的 <code>0.6%</code>，其对 <code>c(2)</code> 的贡献约 <code>0.02</code>）。</p>

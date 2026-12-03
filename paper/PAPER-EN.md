@@ -1506,11 +1506,8 @@ projection carries `10%`.
 
 **Verdict.** Neither of the two demotions is available in the form it was proposed: the zeros
 are structurally unable to produce an `h`-dependence at all, and the `v_2` interaction is null to
-the resolution of the window. **What no computation here addresses is the first reading of
-§5.4** — that the whole correlation is an estimator effect (§5.6, test T1). If the effect is one
-day demoted, the surviving candidates are T1 and an odd-part arithmetic refinement, not these
-two.
-
+the resolution of the window. The other reading of §5.4, (A), is tested in §5.13 and closed. What
+remains available as a demotion is an odd-part arithmetic refinement, not these two.
 
 ## 5.13 Test T1, carried out: the estimator route
 
