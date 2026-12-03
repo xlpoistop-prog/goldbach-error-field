@@ -1,6 +1,6 @@
 # code/
 
-**170 个脚本。两种来源：**
+**171 个脚本。两种来源：**
 
 | 目录内容 | 来源 | 产生 |
 |---|---|---|
@@ -25,6 +25,7 @@
 
 ```bash
 python3 code/est_test.py         # §5.13：T1 的七个变体（方差稳定化/秩/截尾/半窗/定相对宽度/绝对误差/零假设）
+python3 code/odd_test.py         # §5.14：算术这条的符号与尺度界（读 data/cmw_12000_*.npy，M=47000）
 python3 code/hscan.py            # §5.9(iii) 的 h 扫描 + 分块 bootstrap（§5.12 用的 h=2 零）
 python3 code/zero_h.py           # §5.12(i) 零点模型的 c_z(h)，无拟合
 python3 code/budget.py           # §5.12(ii) 确定性 f(N) 的方差预算

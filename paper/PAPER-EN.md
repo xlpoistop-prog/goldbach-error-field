@@ -143,7 +143,7 @@ the same `c(k)` to within `0.005` (Section 5.1).
 | S5 | `c(k) = α^{ω(k)}λ(k)` (Liouville form) | **rejected** quantitatively | §4.6 |
 | S6 | `c` is universal in the weight | **established** (five weights) | §4.8 |
 | S7 | `c` is universal in scale | **rejected**: `c(2)` decays `−0.14→−0.09`, composite signs flip | §4.10 |
-| S8 | the effect is a property of the primes, not of the estimator | **established to the level of §5.13**: the estimator reading is closed; the zero and `f(v_2,odd)` readings are bounded in §5.12 | §5.7, §5.12, §5.13 |
+| S8 | the effect is a property of the primes, not of the estimator | **established to the level of §5.13**: the estimator reading is closed; the zero reading is bounded at 2% (§5.12) and the arithmetic one is closed by sign and by size (§5.14) | §5.7, §5.12–§5.14 |
 
 ## 1.4 What this paper does not do
 
@@ -1499,15 +1499,16 @@ it to `N mod 210` raises `w` by `0.037` against a sampling floor of `0.053`, and
 largest partition that is resolvable in this window, `N mod 210`, carries `10%` against the
 `15%` required; `mod 2310` is not resolvable at `M = 4000` and must not be quoted from it.
 
-*Scope.* What survives is narrower than "the interaction class is untested": `f` may not depend
-on `v_2` in any measurable way, so any surviving version is a function of the **odd part alone**,
-finer than `mod 210`, and must carry `≥15%` of the variance where the resolvable `mod 210`
-projection carries `10%`.
+*Scope.* What survives is narrower than "the interaction class is untested": `f` carries no
+measurable `v_2` dependence and no measurable interaction at `mod 210`, so at this resolution the
+deterministic budget closes at `1.5%` against the `15%` required. The fine structure beyond
+`mod 210` is taken up in §5.14, where the sign of the `v_2`-independent half closes it exactly.
 
-**Verdict.** Neither of the two demotions is available in the form it was proposed: the zeros
-are structurally unable to produce an `h`-dependence at all, and the `v_2` interaction is null to
-the resolution of the window. The other reading of §5.4, (A), is tested in §5.13 and closed. What
-remains available as a demotion is an odd-part arithmetic refinement, not these two.
+**Verdict.** Neither demotion is available in the form it was proposed: the zeros are
+structurally unable to produce an `h`-dependence at all, and the `v_2` interaction is null to the
+resolution of the window. The other reading of §5.4, (A), is tested in §5.13 and closed. The
+arithmetic refinement is taken up in §5.14 — where the half of it that is a function of the odd
+part alone turns out to be excluded by sign, without any measurement.
 
 ## 5.13 Test T1, carried out: the estimator route
 
@@ -1558,6 +1559,72 @@ the singular-series normalisation as a source: `𝔖(2N) = 𝔖(N)` makes that r
 What §5.4 leaves is (B). This does not claim that *every* conceivable estimator bias is
 excluded — it claims that the one named, together with the three shared ingredients that could
 make it work, is excluded.
+
+
+## 5.14 Test B, carried out: the arithmetic route
+
+§5.12 left an arithmetic refinement open. That framing was too generous, and the correction is
+worth stating precisely, because half of it is a sign argument that needs no data.
+
+**(a) A function of the odd part alone is excluded by sign, exactly.** If `δ(N) = h(odd(N))`
+then `odd(2N) = odd(N)`, so `δ(2N) = δ(N)` and `Cov(δ(N),δ(2N)) = Var(δ) ≥ 0`. A *positive*
+component cannot produce `c(2) < 0`; removing it makes the effect **larger**, not smaller. So
+"an odd-part refinement" is not a candidate at all — it is a counterweight. This is the same
+argument as §5.1(c), and it was already in the paper; §5.12 lost track of it.
+
+**(b) Only a genuine `v_2`-dependence can give the sign, and it must carry the whole effect.**
+Write `f = m(odd) + g(v_2, odd)`. Then `M(odd) ≔ Var(m) ≥ 0` contributes positively and the
+negative part can only come from `g`: `Cov(f(N),f(2N)) ≥ −Var_{odd}(g)`. Since `c(2)` is
+`−0.146`, **the variance of `g` within odd classes must be at least `14.6%` of `Var(ε)`**.
+
+The 10⁵-point field contains `ε(N)` and `ε(2N)` in the same array, so for the first time the
+correlation and every variance share are measured on the **same** window
+(`N ∈ [12000,105998]`, `M = 47000`):
+
+```
+c(2) = −0.1459 ,  block-bootstrap se 0.0183 ,  z = −8.0 .
+```
+
+| partition of `N` | cells | `w` | sampling floor | `c(2)` after removal |
+|---|---|---|---|---|
+| `v_2` | 16 | **0.000** | 0.000 | −0.1459 |
+| `N mod 30` | 15 | 0.001 | 0.000 | −0.1454 |
+| `N mod 210` | 105 | 0.013 | 0.002 | −0.1434 |
+| `v_2 × (N mod 210)` | 315 | 0.015 | 0.007 | −0.1433 |
+| `N mod 2310` | 1155 | 0.044 | 0.025 (**floor as large as the signal**) | −0.1414 |
+| `v_2 × (N mod 2310)` | 3465 | 0.089 | 0.074 (**floor as large as the signal**) | −0.1459 |
+
+The interaction is the quantity that matters, and it is null: the odd part alone carries
+`w = 0.0127` (floor `0.0022`), the odd part times `v_2` carries `0.0147` (floor `0.0067`), an
+increment of **`+0.0020`** against a floor increment of `0.0045` — below the resolution at which
+this window can see anything.
+
+**(c) `c(2)` does not scale with the class structure.** This is the cleanest single statement in
+the section. Going from `M = 4000` to `M = 47000` the class-mean variance falls by a factor of
+`8` (`w(N mod 210) = 0.101 → 0.013`) while `c(2)` does not move (`−0.1476 → −0.1459`). An
+artifact carried by the class means would have to track `w`. Nothing about `c(2)` does.
+
+**(d) No `v_2` stratum flips.** If the effect were `f(v_2, odd)` with an essential `v_2`
+dependence, the strata should differ wildly — that is what produces the sign:
+
+| `v_2(N)` | points | `c(2)` in the stratum | se | `z` |
+|---|---|---|---|---|
+| 1 | 23500 | −0.158 | 0.023 | −6.8 |
+| 2 | 11750 | −0.155 | 0.030 | −5.1 |
+| 3 | 5875 | −0.086 | 0.011 | −7.9 |
+| 4 | 2937 | −0.159 | 0.027 | −5.9 |
+| ≥ 5 | 2938 | −0.120 | 0.017 | −7.0 |
+
+Every stratum is negative at `5–8σ`, with no sign change and no gradient. The `v_2 = 3` value is
+the outlier at `−0.086`, `≈2σ` low.
+
+**Verdict.** The arithmetic route is closed at the resolution the data supports: the
+`v_2`-independent half by sign (exact), the `v_2`-dependent half by size (`≤1.5%` measured
+against `14.6%` required) and by the flat strata. What is **not** bounded is an `f` resolving the
+odd part beyond `mod 2310`; at `3465` cells the sampling floor (`7.4%`) is already half the
+effect, and testing it properly would need of order `10⁶` points. Recorded as the one surviving
+arithmetic loophole, and it is a narrow one: such an `f` would have to be flat in `v_2` to the
+level measured in (b) while oscillating in the odd part finely enough to escape `mod 2310`.
 
 
 # 6. Refuted descriptions, and the shape of a mechanism
