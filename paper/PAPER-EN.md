@@ -973,6 +973,13 @@ estimator** — the two readings that would have made it an artifact are both cl
 
 ## 5.8 A calibrated sieve null
 
+
+**Note on the weight.** Every number in this section uses the **polynomial weight**
+`phi(u) = 16u^2(1-u)^2` supported on `(0,1)`, *not* the `cos^4` default of §1.1. The two weights
+give different `sd(eps)` — `0.047` against `0.103` at `N_0 = 1.2×10^4` (§3.1) — so the numbers
+here are not comparable with those of §4 without allowing for the weight, and are not compared
+with them.
+
 §5.7(3) recorded that a sieve-type model produces a negative `c(2)` but cannot be calibrated:
 its field is 5x too variable (`sd(ε) = 0.42` against `0.086`). That gap has since been closed
 by matching the *density profile*, and the resulting null is decisive enough to be reported.
@@ -1084,6 +1091,11 @@ is not a new phenomenon. The statement "the effect is not a consequence of the a
 above.
 
 ## 5.10 A new open problem: the lag-`210` memory
+
+**Note on the weight.** Every number in this section uses the **polynomial weight**
+`phi(u) = 16u^2(1-u)^2` supported on `(0,1)`, *not* the `cos^4` default of §1.1. The two
+weights give different `sd(eps)` — `0.047` against `0.103` at `N_0 = 1.2×10^4` (§3.1) — so the
+numbers here are not comparable with those of §4 without allowing for the weight.
 
 §5.9 records that `eps(N)` and `eps(N + 210)` are correlated at `+0.083 +- 0.016`
 (`M = 4000`), while every non-multiple of `210` tested gives zero or negative. **At `M = 10^5`
