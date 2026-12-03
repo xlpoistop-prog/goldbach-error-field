@@ -1323,7 +1323,35 @@ here nor in §5.10.2 and is the open part.
 entered as zeros and diluted every correlation by a factor of four.)*
 
 
-## 5.10.2 The same structure in two decompositions, and they disagree
+## 5.10.2 What the sieve does *not* reproduce: the cross-interval coupling
+
+§5.10.1(c) showed that the calibrated sieve reproduces the additive memory. It does not reproduce
+the *cross-interval* correlation of §5.9(iii). On the same window (`M = 5000`, `N_0 = 12000`):
+
+| | `h = 0` | `h = 210` | `h = 2310` |
+|---|---|---|---|
+| data: `corr(ε(N), ε(2N+h))` | **−0.148** | −0.050 | −0.061 |
+| sieve (6 seeds) | `−0.06 … +0.11` | `−0.04 … +0.10` | `−0.06 … +0.11` |
+
+The data retains 34–45% under a class-preserving shift; **the sieve shows no `h`-dependence at
+all** — its three columns are statistically the same. So the cross-interval coupling is **not** a
+static residual of sieving.
+
+**This splits the two structures cleanly**, and the split goes the opposite way from the additive
+memory:
+
+| structure | sieve | verdict |
+|---|---|---|
+| additive memory, lag `210`/`2310` | reproduced, 2–4× | generic to sieved sets |
+| cross-interval coupling, `h`-dependence | **absent** | **specific to the primes** |
+
+**What remains open.** About `40%` of the effect survives a class-preserving shift (§5.9(iii)) and
+about `40%` of the lag-`210` memory survives removing `Δ_A` (§5.10.1b). Both are now known to be
+*prime-specific*, and both are of the same size. Whether they are the same object is the one
+question this paper leaves open.
+
+
+## 5.10.3 The same structure in two decompositions, and why they disagreed
 
 The small primes enter the field in two *different* ways, and the two do not agree in magnitude.
 
