@@ -897,9 +897,9 @@ comparison is not reliable. A clean measurement on *disjoint* intervals of lengt
 `sd(count/expected) = 0.0615, 0.0414, 0.0259` for `L = 1000, 2000, 4000`, against the Poisson
 values `0.1088, 0.0769, 0.0544`: the prime count is about `2×` less variable than Poisson,
 plausibly from the negative short-range correlations of the sieve. What matters here is direct:
-`corr(ε,m) = 0.105`; `ε` is white in `N` (lag-1 `−0.027`) while the mass `m` is extremely smooth
-(lag-1 `0.9999`). So the field is pairing-noise dominated, whereas every independent model we
-built is mass dominated — smooth, with block correlations up to `+0.5`. This is why a factorised
+`corr(ε,m) = 0.105`; `ε` has no memory at the lags that share no small-prime factor (lag-1
+`−0.027`), while the mass `m` is extremely smooth (lag-1 `0.9999`). (It does have memory at
+multiples of `210` — see §5.9 — which is a separate and much smaller effect.) So the field is
 null is an imperfect mimic of the field's memory, and why the null of (3) is quoted with its own
 realisation-to-realisation scatter.
 
@@ -1337,7 +1337,7 @@ different statement and should be phrased that way.
 3. small *negative* values at prime powers, and small positive values at products of two primes;
 4. decay in `N`, by roughly `30%` per decade;
 5. with `ε` pointwise *bounded against* `λ` and `μ` (`|corr| ≲ 0.02`, §6.2 — a bound, not
-   orthogonality), white in `N`, Gaussian with `kurt ≈ 3`, and independent of the weight.
+   orthogonality), with no memory at lags sharing no small prime (§5.9), Gaussian with
 
 Point 1 and point 5 together are the hard part: an object can have "`λ`-type correlations in
 `k`" while being "pointwise orthogonal to `λ`" only if the correlations are carried by the
@@ -1727,10 +1727,10 @@ so that no reader assumes more reproducibility than the bundle provides.
 1. **Ratio statistics `ΣGG/ΣMM` are unusable** on strongly correlated data: the cross term
    `M(G−M)` dominates and the sign flips between windows (`0.99697` at `N≈2×10⁴`, `1.0007` at
    `N ≥ 10⁵`).
-2. **`1/√M` was right here, by accident.** It requires `ε` to be white in `N`, which we checked
-   (lag-1 `−0.027`). In more tightly correlated statistics it can be wrong by a factor of several.
-3. **Window width is the easiest confounder to miss.** Scale comparisons must fix the *relative*
-   window; and even then the window-to-window scatter (`±0.03`) exceeds the within-window error
+2. **`1/√M` was right here, by accident.** It requires `ε` to have no memory, which is *false*
+   at multiples of `210` (§5.9); at the lags used here the deviation happens to be small, which
+   is why the naive bar was within a few percent. In more strongly correlated statistics it can
+   be wrong by a factor of several.
    (`±0.006`) by a factor five.
 4. **A shift control (`2N → 2N+2`) is stronger than a permutation control** for detecting
    spurious correlations, because permutations destroy only the mean structure.
