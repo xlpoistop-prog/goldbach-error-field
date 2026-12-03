@@ -94,7 +94,7 @@ term — giving a naive Poisson reference `1/√98 = 0.101`; the varying weight 
 therefore use the Poisson scale only as an order of magnitude. So `ε` is, to first order, noise;
 everything below concerns the *structure of that noise*.
 
-**The field is white in `N`.** For the window `N = 12000+2i`, `i < 4×10⁴`:
+**The field is white at the lags tested, but not at multiples of `210`.** For the window `N = 12000+2i`, `i < 4×10⁴`:
 
 | lag in index | 1 | 2 | 5 | 10 | 20 | 50 | 100 | ΔN=200 | ΔN=1000 | ΔN=5000 | ΔN=10000 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -304,8 +304,7 @@ in (1.1).
 | 9 | 1.0820 | 0.9901 |
 | 10 | 1.1497 | 0.9840 |
 
-![Fig. 4 — E[ρ(2N)] against the decile of ρ(N), with ρ = G/(c_φ𝔖) = 1 − ε: monotone and linear, slope −0.111.](lab/out/fig_decile.png)
-
+*[Figure — Fig. 4 — E[ρ(2N)] against the decile of ρ(N), with ρ = G/(c_φ𝔖) = 1 − ε: monotone and linear, slope −0.111.]*
 Monotone, essentially linear, regression slope `−0.111`. This is the whole content of `c(2)` in
 distributional form; there is no threshold, no bimodality, and no dependence on `N mod 4`
 (checking the four classes of `v₂(N)` separately gives `−0.148, −0.126, −0.144, −0.117`).
@@ -331,11 +330,6 @@ The two are not interchangeable. At `N_0 = 2×10^5` a fixed-count window with `M
 shows a `0.031` spread across five weight shapes alone), so **two numbers from different
 conventions are not comparable** and are not compared anywhere in this paper without saying so.
 
-The two are not interchangeable. At `N_0 = 2×10^5` the fixed-count window with `M = 2000` spans 2%
-of `N_0`, while `[N_0,1.3N_0]` spans 30% — a factor of fifteen. Since `c(k)` depends on the
-window (§4.8 shows a `0.027` spread across weight shapes alone, and the `omega`-memory of §5.10
-depends on `N`), **no table in this paper should be compared with another without checking which
-convention it uses.** Where a number is quoted in two places with different conventions, the
 difference is a real difference and is reported as such.
 
 ## 4.1 Window and null
@@ -362,8 +356,7 @@ across `N`: `mean = 0.001`, `sd = 0.026` at `M = 1500`, i.e. `≈ 1/√M`; the b
 | 12 | +0.0035 | 59 | 24 | +0.0046 | 77 | | | |
 | 13 | **−0.1440** | 59 | | | | | | |
 
-![Fig. 1 — c(k) for 2 ≤ k ≤ 49. Primes in crimson, composites in blue; the bars are the block-bootstrap errors of §4.2. The two populations are separated by 0.1 in c and are interleaved in k.](lab/out/fig_ck.png)
-
+*[Figure — Fig. 1 — c(k) for 2 ≤ k ≤ 49. Primes in crimson, composites in blue; the bars are the block-bootstrap errors of §4.2. The two populations are separated by 0.1 in c and are interleaved in k.]*
 (Standard errors in units of `10⁻⁴`.) Entries for `k ≥ 14` have `M = 2×10⁴`. The rows
 `k=2,…,13` were produced with `M = 4×10⁴`.
 
@@ -427,7 +420,7 @@ Using the table of §4.2, `c(ab)` against `c(a)c(b)`:
 | `c(18)` | +0.0063 | +0.0055 | +0.0008 (0.1σ) |
 | `c(20)` | +0.0096 | +0.0095 | +0.0001 (0.0σ) |
 
-Six of the nine tests agree within `1.2σ` (five within `1σ`, and `c(6)` at `1.1σ`). The residual is
+Seven of the ten tests agree within `1.2σ` (six within `1σ`, and `c(6)` at `1.1σ`). The residual is
 *positive* in three of the four failures, i.e. the observed composite correlations are
 systematically slightly *larger* than the product. Verdict: multiplicativity is a good approximation for products of two distinct primes,
 with a systematic `+0.01` offset and a `4σ` counterexample at `k=26`. It is not a law.
@@ -528,8 +521,7 @@ Same estimator, different windows (step 2, `M` as indicated):
 | 10⁶ | 6e3 | −0.056 | −0.105 | −0.063 | +0.011 | — | — | — | — |
 | 1.5×10⁶ | 5e3 | −0.094 | −0.064 | — | — | — | — | — | — |
 
-![Fig. 3 — c(2), c(3), c(4), c(6) at seven scales. c(2) decays from −0.14 to −0.09; the composites c(4), c(6) move and change sign.](lab/out/fig_scale.png)
-
+*[Figure — Fig. 3 — c(2), c(3), c(4), c(6) at seven scales. c(2) decays from −0.14 to −0.09; the composites c(4), c(6) move and change sign.]*
 Beyond the range of the table the effect **persists**. Windows at `N₀ = 10⁷` (`M = 3000`),
 `3×10⁷` (`M = 2000`) and `10⁸` (`M = 1200`), same estimator:
 
@@ -693,9 +685,13 @@ unchanged.
 number destroys the effect. So the effect is attached to the exact multiplicative relation, not
 to the neighbourhood.
 
-**(e) Local arithmetic of `N`.** Regressing `ε(N)` on the indicators `p | N` (`p ≤ 29`) and on
-`ω(N)` gives `R² = 0.0008`. Class means of `ε(N)` by `N mod q` give (adjusted) `R² < 0.02` for
-`q ≤ 4620`; removing them leaves `c(2) = −0.139` instead of `−0.140`. A factorisation-dependent
+**(e) Local arithmetic of `N`, at the level of *means*.** Regressing `ε(N)` on the indicators
+`p | N` (`p ≤ 29`) and on `ω(N)` gives `R² = 0.0008`, and the class means of `ε(N)` by
+`N mod 210` carry `0.61%` of the variance (§5.9). **Removing those means is not enough**,
+however: it lowers `c(2)` only from `−0.1620` to `−0.1383`, i.e. by `15%`, and leaves the
+lag-`210` memory intact — see §5.9(ii) and §5.10.2, which supersede the earlier statement
+that `N mod q` was irrelevant. A factorisation-dependent field is *also* constrained by a
+variance argument, but the argument needs care. For an *additive* function of the
 field is also excluded by a variance argument, but the argument needs care. For an *additive* function of the factorisation,
 `ε(N) = Σ_p f_p(v_p(N))`, doubling changes only the 2-adic term, so `ε(2N) − ε(N) = f₂(v₂(N))`
 is constant on each `v₂` class and
@@ -779,6 +775,8 @@ factorised prediction, which is exactly zero. Note what `0.14` measures: it is `
 *standard-deviation product* `sd(ε(N))·sd(ε(2N))`, not `14%` of any four-point density — the
 densities themselves are matched, by §5.3, to machine precision. There are only two
 possibilities.
+* **(A) An estimator effect.** The covariance we measure is `0.14 σ²`, i.e. a `14%` effect;
+  a small systematic bias of the estimator would be enough. We have excluded (a)–(f) of §5.1,
   but not the possibility that the *heteroskedasticity* of the field inside the window induces
   a bias of this size: `sd(ε(N)) ∝ (log N)/√N` varies by a factor `1.7` across `[12000,42000]`,
   so a Pearson correlation of two such vectors is a *weighted* average of the local correlations,
@@ -786,6 +784,7 @@ possibilities.
   low-`N` end is not the same for `ε(N)` and `ε(2N)` (`sd(ε(2N))/sd(ε(N))` is itself a function
   of `N`), the estimator is not obviously unbiased. **This is the most likely residual artifact
   and should be tested first** (§5.6, test T1).
+
 * **(B) A genuine long-range four-point correlation of the primes.** Then
   `𝔖₄ ≪ (1−δ) 𝔖₂𝔖₂` for a positive proportion of configurations with `δ ~ 0.14`, i.e. the
   primes behave *sub*-independently at large scales, in a way tied to the ratio `k` of the two
@@ -799,7 +798,7 @@ possibilities.
 | five normalisations | move `c(k)` by ≤ 0.02 | ✓ |
 | five weight shapes | `c(2) ∈ [−0.163,−0.132]` | ✓ |
 | block-localisation down to width 40 | `c(2) = −0.135` | ✓ |
-| `N mod q`, `q ≤ 4620` | `Δc(2) < 0.002` | ✓ |
+| class means, `N mod 210` | `Δc(2) = 0.024` (15%), **not negligible** (§5.9) | ✗ superseded |
 | divisibility by `p ≤ 29`, and `ω(N)` | `R² = 0.0008` | ✓ |
 | factorisation-function test | `Var(ε(2N)−ε(N)) = 2.28σ²` | ✓ |
 | shift by one even number | `+0.038` | ✓ |
@@ -1118,7 +1117,7 @@ tested (`420, 630, 840, 1050, 1260, 1470, 2100`) are positive at `+0.04` to `+0.
    than creating it. (It does remove the parity structure: `S(N)` has `-0.446` at lag `2`,
    `eps` has `-0.001`.)
 
-What is unusual about `210 = 2*3*5*7` is that it is the product of the first four primes; the
+What is unusual about `210 = 2·3·5·7` is that it is the product of the first four primes; the
 effect therefore couples `N` and `N+210` through the *set* of small primes dividing them, but
 not through the mean of `eps` in each class. **The scale of `eps` does depend on the class.** With `M = 10^5` the within-class standard
 deviation varies across the `105` classes of `N mod 210` with a coefficient of variation of
@@ -1134,7 +1133,7 @@ memory therefore remains unexplained even after the scale dependence is accounte
 
 ## 5.10.1 The memory is not `210`, it is the small primes
 
-The first reading - that `210 = 2*3*5*7` is special - is wrong. Scanning lags that have the
+The first reading - that `210 = 2·3·5·7` is special - is wrong. Scanning lags that have the
 same *size* but different small-prime content separates the two possibilities (`M = 10^5`):
 
 | lag | factorisation | `omega_{2,3,5,7,11}` | `corr` |
@@ -1142,15 +1141,15 @@ same *size* but different small-prime content separates the two possibilities (`
 | 3000 | `2^3*3*5^3` | 3 | `-0.015` |
 | 4000 | `2^5*5^3` | 2 | `-0.006` |
 | 2500 | `2^2*5^4` | 2 | `-0.004` |
-| 3500 | `2^2*5^3*7` | 3 | `-0.005` |
+| 3500 | `2^2·5³·7` | 3 | `-0.005` |
 | 3200 | `2^7*5^2` | 2 | `-0.017` |
 | 3600 | `2^4*3^2*5^2` | 3 | `+0.007` |
 | **4200** | **`2^3*3*5^2*7`** | **4** | **`+0.061`** |
-| 210 | `2*3*5*7` | 4 | `+0.065` |
-| 2100 | `2^2*3*5^2*7` | 4 | `+0.065` |
-| 2310 | `2*3*5*7*11` | 5 | `+0.117` |
-| 4620 | `2^2*3*5*7*11` | 5 | `+0.129` |
-| 6930 | `2*3^2*5*7*11` | 5 | `+0.091` |
+| 210 | `2·3·5·7` | 4 | `+0.065` |
+| 2100 | `2^2·3·5²·7` | 4 | `+0.065` |
+| 2310 | `2·3·5·7·11` | 5 | `+0.117` |
+| 4620 | `2^2·3·5·7·11` | 5 | `+0.129` |
+| 6930 | `2·3²·5·7·11` | 5 | `+0.091` |
 | 9240 | `2^3*3*5*7*11` | 5 | `+0.090` |
 
 `4200` and `3000` are the same size and differ by `0.076`; `210`, `2100`, `4200` - sizes
@@ -1177,7 +1176,7 @@ inside `[12000, 211998]`. At `N_0 = 4000` (`M = 2000`) the same contrast is abse
 `c(210)` at `N_0 = 4000` is `-0.016 +- 0.022`, i.e. `3.6 sigma` away from the `N_0 = 12000`
 value. **The memory turns on somewhere between `N ~ 6000` and `N ~ 12000` and is flat above
 that.** This is a second, independent open feature: a sharp onset in `N` that no local-density
-model produces, and that the four candidates of §5.10 do not address either. `2340 = 2^2*3^2*5*13` carries only three
+model produces, and that the four candidates of §5.10 do not address either. `2340 = 2^2·3²·5·13` carries only three
 of the five (`13` is outside the set) and gives `+0.030` - between the `omega = 3` and `omega = 4`
 values, as the reading requires; it is **not** included in the `omega = 4` mean above.
 
@@ -1185,12 +1184,43 @@ values, as the reading requires; it is **not** included in the `omega = 4` mean 
 restriction to the first five primes made explicit. It is not explained by any of the four
 candidates above; it is a fifth, and it is the most concrete open item in the paper.
 
+## 5.10.2 The same structure in two decompositions, and they disagree
+
+The small primes enter the field in two *different* ways, and the two do not agree in magnitude.
+This is the sharpest internal tension in the paper and it is stated here explicitly.
+
+**(i) The class decomposition of `N`.** Removing the mean of `eps` within classes of `N mod 210`
+reduces `c(2)` from `-0.1620` to `-0.1383`, i.e. by `0.024`, or `15%` of the effect. The class
+means themselves carry `0.61%` of the variance at `mod 210` and `1.39%` at `mod 2310` (§5.9).
+
+**(ii) The `omega` decomposition of the lag.** The autocorrelation of `eps` depends only on
+`omega_{2,3,5,7,11}(Delta)`, is independent of `Delta`'s size, and reaches `+0.107` at `omega = 5`
+(§5.10.1) — a `12 sigma` effect.
+
+**They disagree.** A `0.61%` class structure can account for an autocorrelation of at most
+`0.006`, not `0.065`; and it can account for `15%` of `c(2)`, not the whole. The ratio between
+what decomposition (i) can supply and what decomposition (ii) measures is `5` to `20` depending on
+which lag is compared. **So a residue-class mechanism — the obvious candidate for a common cause —
+is too weak by an order of magnitude.**
+
+**What would reconcile them.** A mechanism in which the small primes act not through the *mean* of
+the field within a class but through its *joint* structure across lags. The natural candidate is
+that the singular-series normalisation is right on average but wrong in *scale* for individual
+classes; §5.9 records that the within-class `sd` varies by `21.6%` across the `105` classes of
+`mod 210`, which is the right order. That variance-dependence does not by itself produce an
+autocorrelation (a class-dependent scale multiplies independent fluctuations), so it is a
+necessary part of an explanation and not a sufficient one.
+
+**Status.** This is the central open problem of the empirical part: two independent
+decompositions of the *same* small-prime structure give effects differing by an order of
+magnitude, and no mechanism reconciles them.
+
 ## 5.11 The zero-driven component, computed without a fit
 
-§4.12 asked whether the zeros represent the field and answered no by *fitting* zero weights
-(best `R^2 = 0.49` with eight zeros). The weights are not free — they are fixed by the Mellin
-transform of the weight — so the question can be settled with no fit at all.
-
+Earlier versions of §4.12 asked whether the zeros represent the field and answered no by
+*fitting* zero weights (best `R^2 = 0.49` with eight zeros). That fit was not a test — the
+weights are not free, they are fixed by the Mellin transform of the weight — so §4.12 now
+asks the question directly and this section recomputes the answer without a fit.
 **The prediction.** The leading response of the count to the prime-density fluctuation is linear,
 `e(N) ~ sum_rho N^rho/rho * M(rho)` with
 
@@ -1248,37 +1278,6 @@ not a rescaled `c_z(k)`: over the full range the shape agreement is `0.33` and t
 three times the noise.
 
 
-## 5.10.2 The same structure in two decompositions, and they disagree
-
-The small primes enter the field in two *different* ways, and the two do not agree in magnitude.
-This is the sharpest internal tension in the paper and it is stated here explicitly.
-
-**(i) The class decomposition of `N`.** Removing the mean of `eps` within classes of `N mod 210`
-reduces `c(2)` from `-0.1620` to `-0.1383`, i.e. by `0.024`, or `15%` of the effect. The class
-means themselves carry `0.61%` of the variance at `mod 210` and `1.39%` at `mod 2310` (§5.9).
-
-**(ii) The `omega` decomposition of the lag.** The autocorrelation of `eps` depends only on
-`omega_{2,3,5,7,11}(Delta)`, is independent of `Delta`'s size, and reaches `+0.107` at `omega = 5`
-(§5.10.1) — a `12 sigma` effect.
-
-**They disagree.** A `0.61%` class structure can account for an autocorrelation of at most
-`0.006`, not `0.065`; and it can account for `15%` of `c(2)`, not the whole. The ratio between
-what decomposition (i) can supply and what decomposition (ii) measures is `5` to `20` depending on
-which lag is compared. **So a residue-class mechanism — the obvious candidate for a common cause —
-is too weak by an order of magnitude.**
-
-**What would reconcile them.** A mechanism in which the small primes act not through the *mean* of
-the field within a class but through its *joint* structure across lags. The natural candidate is
-that the singular-series normalisation is right on average but wrong in *scale* for individual
-classes; §5.9 records that the within-class `sd` varies by `21.6%` across the `105` classes of
-`mod 210`, which is the right order. That variance-dependence does not by itself produce an
-autocorrelation (a class-dependent scale multiplies independent fluctuations), so it is a
-necessary part of an explanation and not a sufficient one.
-
-**Status.** This is the central open problem of the empirical part: two independent
-decompositions of the *same* small-prime structure give effects differing by an order of
-magnitude, and no mechanism reconciles them.
-
 # 6. Refuted descriptions, and the shape of a mechanism
 
 ## 6.1 Not a function of `log k`
@@ -1302,8 +1301,7 @@ log 23 = 3.135 → −0.103     log 24 = 3.178 → +0.005
 ```
 
 
-![Fig. 2 — the same data against log k. The primes and the composites interleave on the log k axis while remaining separated in c(k), so no continuous function of log k can describe c(k).](lab/out/fig_logk.png)
-
+*[Figure — Fig. 2 — the same data against log k. The primes and the composites interleave on the log k axis while remaining separated in c(k), so no continuous function of log k can describe c(k).]*
 A continuous `F(log k)` would need a period of `≈0.1`, and its Fourier coefficients would have
 to be arranged so that the sign follows `ω(k)`. We do *not* claim this is impossible for a
 sufficiently wild `F`; we claim that the multiplicative description is the simple one, and that
@@ -1369,7 +1367,7 @@ conditionally independent given `ε(2N)`, and `ε(N)`, `ε(6N)` conditionally in
 | | 1 | 2 | 3 | 4 | 6 |
 |---|---|---|---|---|---|
 | **1** | +1.0000 | −0.1403 | −0.1230 | −0.0500 | +0.0255 |
-| **2** | −0.1403 | +1.0000 | +0.0140 | −0.1399 | −0.1325 |
+| **2·· | −0.1403 | +1.0000 | +0.0140 | −0.1399 | −0.1325 |
 | **3** | −0.1230 | +0.0140 | +1.0000 | −0.0088 | −0.1373 |
 | **4** | −0.0500 | −0.1399 | −0.0088 | +1.0000 | +0.0478 |
 | **6** | +0.0255 | −0.1325 | −0.1373 | +0.0478 | +1.0000 |
@@ -1483,10 +1481,12 @@ the physics — see §5.6).
 ## 7.2 The main open measurement
 
 Everything about the *magnitudes* (`α`, multiplicativity, the prime-power values) rests on
-single windows. The scale dependence of §4.10 shows that this is not enough. A dedicated study —
-fixed *relative* window, `M ≥ 3000` at each of six scales from `10⁴` to `3×10⁶`, all of
-`k ∈ {2,3,4,6,9,10,12,15}` measured simultaneously — is the next step, and it requires the kind
-of implementation given in Appendix B (one minute per scale).
+single windows. §4.10–§4.11 already push the measurement to `10⁹`, but only at the scales
+shown there, and §4.11 records that the window-to-window scatter is three to four times the
+within-window error. A dedicated study — fixed *relative* window, `M ≥ 3000` at each of six
+scales from `10⁴` to `10⁹`, all of `k ∈ {2,3,4,6,9,10,12,15}` measured simultaneously — is
+still the next step, and it needs the kind of implementation given in Appendix B (one minute
+per scale).
 
 ## 7.3 Relation to the conditional identity of Li–Liu
 
@@ -1510,9 +1510,6 @@ hypothesis is "nearly true".** Any claim that the empirical law
 ---
 
 # Appendix A. The conditional preprint of Li–Liu: what is verified, what is wrong
-
-Reference: J. Li and J. Liu, *A conditional proof of the Goldbach conjecture*, preprint,
-13 November 2026, 63 pp.
 
 ## A.1 The architecture
 
