@@ -1246,12 +1246,12 @@ model produces, and that the four candidates of §5.10 do not address either. `2
 of the five (`13` is outside the set) and gives `+0.030` - between the `omega = 3` and `omega = 4`
 values, as the reading requires; it is **not** included in the `omega = 4` mean above.
 
-**This is a multiplicative structure of the same family as the sign law of §4.3**, with the
-restriction to the first five primes made explicit. It is not explained by any of the four
-candidates above; it is a fifth, and it is the most concrete open item in the paper.
-
-## 5.10.2 The same structure in two decompositions, and they disagree
-
+**This is *not* the same object as the sign law of §4.3, and the two go in opposite directions.**
+The additive memory is a generic by-product of sieving: the calibrated sieve of §5.8 has it at
+2–4 times the primes' amplitude (§5.10.1(c)). The multiplicative correlation `c(2)` is the other
+way round: the same sieve gives `-0.006 +- 0.065` against the primes' `-0.140` (§5.8), i.e. one
+twentieth of it. A mechanism that produces one therefore does not produce the other, and the
+`omega`-gradient of the memory cannot be invoked as evidence for the sign law.
 The small primes enter the field in two *different* ways, and the two do not agree in magnitude.
 This is the sharpest internal tension in the paper and it is stated here explicitly.
 
