@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>哥德巴赫误差场中的乘性相关</title><style>
+<title>哥德巴赫误差场的乘性结构</title><style>
 body{max-width:860px;margin:2em auto;padding:0 1.2em;font-family:Georgia,"Songti SC",serif;
 line-height:1.75;color:#1a1a1a;background:#fbfbf9}
 h1{font-size:1.7em;border-bottom:2px solid #333;padding-bottom:.3em;margin-top:1.6em}
@@ -233,6 +233,18 @@ G(2N) = 2 Σ_{2N/3&lt;n&lt;N} Λ(n)Λ(2N−n) φ²(n/(2N)),   n, 2N−n ∈ [2N/
 <p><strong>两者不一致。</strong><code>0.61%</code> 的类结构最多能产生 <code>0.006</code> 的自相关，而实测是 <code>0.065</code>； 它也只能解释 <code>c(2)</code> 的 <code>15%</code>，不是全部。分解 (i) 能提供的与分解 (ii) 测到的，比值在 <code>5</code> 到 <code>20</code> 之间（取决于比哪个滞后）。<strong>所以&quot;余数类机制&quot;——这个最自然的共同成因候选—— 弱了一个数量级。</strong></p>
 <p><strong>什么能调和它们。</strong>一个让&quot;小素数通过场在类内的<em>联合</em>结构&quot;而非<em>均值</em>起作用的机制。 最自然的候选是：奇异级数归一化在平均上对、但在<strong>尺度</strong>上对某些类偏了；§5.9 记录类内 <code>sd</code> 在 <code>mod 210</code> 的 <code>105</code> 个类之间相差 <code>21.6%</code>，量级正好。但这种方差依赖本身不产生自相关 （类相关的尺度只是乘在独立涨落上），所以它是解释的<strong>必要部分，不是充分条件</strong>。</p>
 <p><strong>状态。</strong>这是经验部分的核心未解问题：同一个&quot;小素数结构&quot;的两种独立分解给出的效应差一个 数量级，而没有机制能调和它们。</p>
+<h2>5.11 剩下两种解释的界</h2>
+<p>把结果降级为&quot;已知解析/算术效应&quot;的两条具体路径——<strong>高零点驻相干涉</strong>、以及 §5.1(c) 未覆盖的 <strong>算术耦合 <code>f(v_2, odd)</code></strong>——都能用现有数据给出上界，两条都不成立。</p>
+<p><strong>（i）零点是比值的函数，而 <code>c(2)</code> 不是。</strong>零点的线性响应只依赖 <code>N</code>（§4.12 的处理对象； 本稿没有英文版 §5.11 的 <code>M(ρ)</code> 计算，形状函数取自该节），于是</p>
+<pre>c_z(h) = Σ_γ w_γ cos(γ log(2+h/N₀)) / Σ_γ w_γ ,   w_γ = |M(½+iγ)/(½+iγ)|²</pre>
+<p>无自由参数。<code>h</code> 从 <code>0</code> 到 <code>2</code> 只把比值改 <code>8×10³</code> 分之一：</p>
+<table><thead><tr><th><code>h</code></th><th>0</th><th>2</th><th>4</th><th>210</th><th>2310</th><th>4620</th></tr></thead><tbody><tr><td><code>c_z(h)</code></td><td>−0.9097</td><td>−0.9094</td><td>−0.9092</td><td>−0.8772</td><td>−0.2322</td><td>+0.6286</td></tr><tr><td>实测 <code>corr(ε(N),ε(2N+h))</code></td><td><strong>−0.1476</strong></td><td><strong>−0.0017</strong></td><td>+0.0017</td><td>−0.0502</td><td>−0.0610</td><td>−0.0657</td></tr></tbody></table>
+<p><code>c_z</code> 在数据崩塌的地方是平的。零点分量若占 <code>w_z</code> 的方差，它对相关的贡献是 <code>w_z·c_z(h)</code>； <code>h=0</code> 要求 <code>w_z = 0.162</code>，而同一个 <code>w_z</code> 在 <code>h=2</code> 预言 <code>−0.147</code>，实测 <code>−0.002 ± 0.017</code> （分块 bootstrap；独立窗口 <code>N₀=3×10⁴</code> 给 <code>+0.001</code>）。于是 <code>h=2</code> 的零假设把零点分量压在 <code>w_z ≤ 0.019</code>——<strong><code>c(2)</code> 的 <code>2%</code>，而它需要 <code>16%</code></strong>，差 <code>8</code> 倍。零点只能搭车，不能驱动。</p>
+<p><em>范围。</em>这界的是<strong>线性</strong>响应（§4.12 与 §5.11 计算的对象）；不是 <code>Σ a_γ N^{iγ}</code> 形状的成对项 不被它约束，§4.12 已记录 <code>1/γ</code> 权重只属于线性项。</p>
+<p><strong>（ii）确定性 <code>f(N)</code> 必须很大，而测不出任何大的。</strong>若 <code>ε(N)=f(N)+噪声</code> 且两段噪声不相关， 则 <code>|c(2)| ≤ w ≔ Var(f)/Var(ε)</code>；<code>|c(2)|=0.148</code> 要求 <code>w ≥ 14.8%</code>。实测 （<code>M=4000</code>，<code>N₀=12000</code>，多项式权重）：</p>
+<table><thead><tr><th><code>N</code> 的划分</th><th>格数</th><th><code>w</code></th><th>去掉类均值后的 <code>c(2)</code></th></tr></thead><tbody><tr><td><code>v_2</code></td><td>13</td><td>0.001</td><td>−0.148</td></tr><tr><td><code>N mod 30</code></td><td>15</td><td>0.034</td><td>−0.142</td></tr><tr><td><code>N mod 210</code></td><td>105</td><td>0.101</td><td>−0.116</td></tr><tr><td><code>v_2 × (N mod 210)</code></td><td>315</td><td>0.138</td><td>−0.119</td></tr><tr><td><code>N mod 2310</code></td><td>1155</td><td>0.397（净 0.108；每格 3.5 点）</td><td>−0.090</td></tr></tbody></table>
+<p><code>v_2</code> 轴只占 <code>0.1%</code>，所以 §5.1(c) 的交互类<strong>没有幅度</strong>：把它加到 <code>N mod 210</code> 上只把 <code>w</code> 抬高 <code>0.037</code>，而抽样底是 <code>0.053</code>；<code>c(2)</code> 停在 <code>−0.119</code>，比只用奇部时的 <code>−0.116</code> 解释得<strong>更少</strong>。 本窗口可分辨的最大划分 <code>N mod 210</code> 占 <code>10%</code>，要求的却是 <code>15%</code>；<code>mod 2310</code> 在 <code>M=4000</code> 下不可 分辨，不能引用。</p>
+<p><strong>结论。</strong>两种降级在它们被提出的形式上都不成立：零点在结构上产生不了 <code>h</code> 依赖，<code>v_2</code> 交互在 本窗口分辨率下为零。<strong>本文没有处理的是 §5.4 的第一种读法</strong>——整个相关是估计量效应（§5.6 的 T1）。若有一天真被降级，剩下的候选是 T1 和奇部细化，而不是这两条。</p>
 <h1>6. 被否定的描述</h1>
 <h2>6.1 不是 <code>log k</code> 的函数</h2>
 <p>若 <code>ε</code> 是零点的&quot;少数频率&quot;叠加，<code>c(k)</code> 应是 <code>log k</code> 的低频函数。用 1–4 个频率拟合： <code>R² = 0.31, 0.54, 0.58, 0.61</code>。<strong>作为&quot;少数频率&quot;模型被否定</strong>（但任意函数 <code>F(log k)</code> 未被排除）。</p>

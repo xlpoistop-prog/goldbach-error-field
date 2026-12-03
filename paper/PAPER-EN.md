@@ -43,7 +43,10 @@ primes in `[N/3,2N/3]` while `G(kN)` uses `[kN/3,2kN/3]`, and for `k=2` these in
 correct local densities and independent positions predicts `c(k)=0`. The measured `−0.14` is
 therefore either a residual estimator effect that we have not been able to locate, or a
 long-range four-point correlation of the primes. Section 5.6 states a decisive test that
-separates the two.
+separates the two. Two further readings — stationary-phase interference of the high zeros, and
+an arithmetic interaction `f(v_2, odd)` — are bounded in §5.12 at `2%` of the effect and at
+nothing measurable respectively, so a demotion, if it comes, will be to the estimator or to an
+odd-part refinement, not to those.
 
 We do not establish any theorem, and nothing here bears on a proof of the binary Goldbach
 conjecture. Appendix A records a technical review of the recent conditional preprint of
@@ -136,7 +139,7 @@ the same `c(k)` to within `0.005` (Section 5.1).
 | S5 | `c(k) = α^{ω(k)}λ(k)` (Liouville form) | **rejected** quantitatively | §4.6 |
 | S6 | `c` is universal in the weight | **established** (five weights) | §4.8 |
 | S7 | `c` is universal in scale | **rejected**: `c(2)` decays `−0.14→−0.09`, composite signs flip | §4.10 |
-| S8 | the effect is a property of the primes, not of the estimator | **open**, narrowed: local, weight, scale and estimator effects excluded; two candidates remain | §5.7 |
+| S8 | the effect is a property of the primes, not of the estimator | **open**, narrowed: local, weight, scale and estimator effects excluded; two candidates remain, and the zero and `f(v_2,odd)` readings are bounded in §5.12 | §5.7, §5.12 |
 
 ## 1.4 What this paper does not do
 
@@ -942,7 +945,8 @@ test above was run on `v_2` cells only. An interaction between the 2-adic valuat
 part, of size `0.14` in `c(2)`, is therefore **not ruled out by these numbers**. Earlier drafts
 wrote "excluded, not merely disfavoured"; that is too strong and is withdrawn. What survives is
 the weaker statement, still useful: no *separable* arithmetic function explains the effect, and
-the interaction class has not been tested.
+the interaction class is not tested here — it is tested in §5.12, where its amplitude is null to
+the resolution of the window.
 
 **(d) The ternary analogue is not a valid control.** We built the ternary field
 `T(N) = N⁻² Σ_{n₁+n₂+n₃=N} ΛΛΛ` over the balanced box `N/6 ≤ n_i ≤ N/2` (`N` odd), validated
@@ -1089,16 +1093,17 @@ variance, so no conclusion should be drawn from it without `M` an order of magni
 |---|---|---|---|---|---|---|---|
 | `corr` | `−0.1476` | `−0.0017` | `+0.0017` | `−0.0502` | `−0.0514` | `−0.0610` | `−0.0657` |
 
-General shifts erase the correlation completely; shifts that preserve `N mod 210` retain
-`34–45%`. So the effect has two parts: roughly **40% carried by the residue-class structure**
-(a projection artefact of normalising by `S(N)`), and **60% tied to the exact configuration
-`2N`** and not removable by any shift.
+Shifts that are not multiples of `210` erase the correlation; shifts that are retain
+`34–45%`. So the effect has two parts: roughly **40% that survives a shift by a multiple of
+`210`** — the part the small-prime class structure can account for, and therefore the part to
+distrust — and **60% (`−0.09`) that exists only at the exact configuration `2N`** and is gone
+by `h = 2`.
 
 **What this means for the paper's claims.** The headline `c(2) = −0.14` is a mixture. The part
-that survives every shift is about `−0.09`; the rest is the singular-series periodicity, which
-is not a new phenomenon. The statement "the effect is not a consequence of the arithmetic of
-`N`" must be restricted to the shift-invariant part, and §5.1(e) must be replaced by the table
-above.
+that survives a shift by a multiple of `210` is about `−0.05`; that part is the singular-series
+periodicity, which is not a new phenomenon. The remaining `−0.09` requires the exact ratio and
+survives no shift at all. The statement "the effect is not a consequence of the arithmetic of
+`N`" can be attached to that second part, and §5.1(e) must be replaced by the table above.
 
 ## 5.10 A new open problem: the lag-`210` memory
 
@@ -1432,6 +1437,74 @@ They supply a component of the right order of magnitude for `c(2)`, but the meas
 not a rescaled `c_z(k)`: over the full range the shape agreement is `0.33` and the residual is
 three times the noise.
 
+## 5.12 The two remaining explanations, bounded
+
+§5.4 leaves two readings of `c(2)`, and §5.11 leaves the zeros "neither excluded nor
+sufficient". Two further readings would demote the effect from a long-range correlation of the
+primes to a known analytic or arithmetic phenomenon: **stationary-phase interference of the
+high zeros**, and **an arithmetic interaction `f(v_2, odd)`** of the kind §5.1(c) does not
+cover. Both can be bounded on data already in hand, and neither survives in the form proposed.
+
+**(i) The zeros are a function of the ratio; `c(2)` is not.** The linear zero response of §5.11
+is a function of `N` alone, so under `ε(N) ≈ Re Σ_γ a_γ N^{iγ}` the cross-interval correlation
+has a *fixed* profile in the shift `h`,
+
+```
+c_z(h) = Σ_γ w_γ cos(γ log(2 + h/N₀)) / Σ_γ w_γ ,   w_γ = |M(½+iγ)/(½+iγ)|² ,   (5.8)
+```
+
+with no free parameter. Moving `h` from `0` to `2` changes the ratio by one part in `8×10³`,
+which moves every phase by `< 0.02` rad and `c_z` by `3×10⁻⁴`:
+
+| `h` | 0 | 2 | 4 | 210 | 2310 | 4620 |
+|---|---|---|---|---|---|---|
+| `c_z(h)`, eq. (5.8) | −0.9097 | −0.9094 | −0.9092 | −0.8772 | −0.2322 | +0.6286 |
+| measured `corr(ε(N),ε(2N+h))` | **−0.1476** | **−0.0017** | +0.0017 | −0.0502 | −0.0610 | −0.0657 |
+
+`c_z` is flat where the data collapses. A zero component carrying a fraction `w_z` of
+`Var(ε)` contributes `w_z c_z(h)` to the correlation; the value at `h = 0` demands
+`w_z = 0.162`, and that same `w_z` predicts `−0.147` at `h = 2`, where the measurement is
+`−0.002 ± 0.017` (block bootstrap; `+0.001` in an independent window at `N₀ = 3×10⁴`). The
+`h = 2` null therefore caps the zero component at `w_z ≤ 0.019`, i.e. **`2%` of `c(2)` against
+the `16%` required** — a factor `8`. The zeros cannot produce the effect; they can only ride on
+it.
+
+*Scope.* This bounds the **linear** response, which is what §4.12 and §5.11 compute. It does not
+bound a pair term not of the form `Σ a_γ N^{iγ}` — and §4.12 already records that the `1/γ`
+weighting is a property of the linear term only.
+
+**(ii) A deterministic `f(N)` must be large, and nothing measurable is.** If
+`ε(N) = f(N) + noise` with `f` deterministic and the noise uncorrelated between the two
+intervals, then `Cov = Cov(f(N),f(2N)) ≤ Var(f)`, so `|c(2)| ≤ w ≔ Var(f)/Var(ε)`. At
+`|c(2)| = 0.148` a deterministic explanation needs `w ≥ 14.8%`. Measured (`M = 4000`,
+`N₀ = 12000`, polynomial weight):
+
+| partition of `N` | cells | `w` | `c(2)` after removing the class means |
+|---|---|---|---|
+| `v_2` | 13 | 0.001 | −0.148 |
+| `N mod 30` | 15 | 0.034 | −0.142 |
+| `N mod 210` | 105 | 0.101 | −0.116 |
+| `v_2 × (N mod 210)` | 315 | 0.138 | −0.119 |
+| `N mod 2310` | 1155 | 0.397 (net 0.108; 3.5 samples per cell) | −0.090 |
+
+The `v_2` axis carries `0.1%`, so the interaction class of §5.1(c) has **no amplitude**: adding
+it to `N mod 210` raises `w` by `0.037` against a sampling floor of `0.053`, and it leaves
+`c(2)` at `−0.119` where the odd part alone leaves `−0.116` — it explains *less*, not more. The
+largest partition that is resolvable in this window, `N mod 210`, carries `10%` against the
+`15%` required; `mod 2310` is not resolvable at `M = 4000` and must not be quoted from it.
+
+*Scope.* What survives is narrower than "the interaction class is untested": `f` may not depend
+on `v_2` in any measurable way, so any surviving version is a function of the **odd part alone**,
+finer than `mod 210`, and must carry `≥15%` of the variance where the resolvable `mod 210`
+projection carries `10%`.
+
+**Verdict.** Neither of the two demotions is available in the form it was proposed: the zeros
+are structurally unable to produce an `h`-dependence at all, and the `v_2` interaction is null to
+the resolution of the window. **What no computation here addresses is the first reading of
+§5.4** — that the whole correlation is an estimator effect (§5.6, test T1). If the effect is one
+day demoted, the surviving candidates are T1 and an odd-part arithmetic refinement, not these
+two.
+
 
 # 6. Refuted descriptions, and the shape of a mechanism
 
@@ -1616,8 +1689,9 @@ each given in its strongest defensible reading.
 **Two statements this paper does not make.** (i) That the four-point obstruction *forces* the
 observed value — §5.3 shows only that a factorised model predicts zero, and a mechanism outside
 that class (one that couples *positions* rather than densities) is not constrained by it.
-(ii) That the zeros are excluded — §5.11 shows they supply a component of the right order of
-magnitude but do not organise `c(k)`; a full exclusion would need a computation not done here.
+(ii) That high zeros are excluded in general — §5.11 shows they do not organise `c(k)`, and
+§5.12 bounds the *linear* zero component at `2%` of `c(2)`; a pair term outside `Σ a_γ N^{iγ}`
+is not bounded by either.
 
 **On multiplicity.** The analysis looks at many numbers: 31 values of `k`, five normalisations,
 five weights, seven scales (§4.10), and the automatic choices (block length, trimming) inside each. A

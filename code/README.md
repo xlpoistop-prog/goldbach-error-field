@@ -1,6 +1,6 @@
 # code/
 
-**166 个脚本。两种来源：**
+**169 个脚本。两种来源：**
 
 | 目录内容 | 来源 | 产生 |
 |---|---|---|
@@ -24,6 +24,9 @@
 ## 复现入口
 
 ```bash
+python3 code/hscan.py            # §5.9(iii) 的 h 扫描 + 分块 bootstrap（§5.12 用的 h=2 零）
+python3 code/zero_h.py           # §5.12(i) 零点模型的 c_z(h)，无拟合
+python3 code/budget.py           # §5.12(ii) 确定性 f(N) 的方差预算
 python3 code/acf_table.py        # §5.10 / §5.10.1 的 25 个值（读 data/cmw_12000_*.npy）
 python3 code/diag3.py            # 功率谱
 python3 code/diag3b.py           # 切片 + gcd 分组
