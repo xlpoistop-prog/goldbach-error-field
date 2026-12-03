@@ -44,7 +44,7 @@ correct local densities and independent positions predicts `c(k)=0`. The measure
 therefore either a residual estimator effect or a long-range four-point correlation of the
 primes. Section 5.6 states a decisive test that separates the two, and §5.13 carries it out:
 **no variant of the estimator returns a value consistent with zero** (`c(2)` stays between
-`−0.11` and `−0.21` under variance stabilisation, ranking, trimming, absolute rather than
+`−0.09` and `−0.21` under variance stabilisation, ranking, trimming, absolute rather than
 relative errors, both half-windows, and a constant-relative-width window). The estimator reading
 is closed, and for a structural reason as well — `𝔖(2N) = 𝔖(N)` makes the normalisation a common
 factor, which can only bias `c(2)` *upward*. Two further readings — stationary-phase
@@ -800,7 +800,7 @@ possibilities.
   under independence, and a weighted average of zeros is zero whatever the weights. A bias needs
   a *shared* ingredient, and there are only three candidates: a shared scale modulation, a
   shared normalisation constant, and a window/trimming asymmetry. **All three are tested in
-  §5.13 and all three pass** (every variant of the estimator returns `c(2) = −0.11 … −0.19`).
+  §5.13 and all three pass** (every variant of the estimator returns `c(2) = −0.09 … −0.21`).
   The estimator reading is closed in the form it was proposed.
 
 * **(B) A genuine long-range four-point correlation of the primes.** Then
@@ -1547,10 +1547,11 @@ variance-stabilised coordinates T1(ii) and the constant-relative-width window T1
 | correlation of the two magnitudes — shared-scale probe | +0.0887 | +0.0970 |
 | null: independent pairs, measured `sd` profile | +0.001 ± 0.016 | +0.000 ± 0.018 |
 
-Block-bootstrap `se` on the baseline is `0.020`; every row keeps `c(2)` between `−0.11` and
-`−0.21`. **No variant approaches zero.** The split halves are the largest variation, `−0.19`
-against `−0.09`, which is the window scatter of §4.11 reappearing and is not an estimator
-artifact — both halves are separately significant.
+Block-bootstrap `se` on the baseline is `0.020`; every row keeps `c(2)` between `−0.09` and
+`−0.21`. **No variant approaches zero** — the excursion closest to it is the second half of the
+main window, `−0.094`, still `4.8σ` away. The split halves are the largest variation, `−0.19`
+against `−0.09`; that is the window scatter of §4.11 reappearing, not an estimator artifact —
+both halves are separately significant.
 
 **Verdict.** The estimator reading of §5.4(A) is closed in the form it was proposed, and so is
 the singular-series normalisation as a source: `𝔖(2N) = 𝔖(N)` makes that route the wrong sign.
