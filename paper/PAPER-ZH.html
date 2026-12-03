@@ -132,9 +132,16 @@ se     0.006   0.006   0.006   0.006   0.006   0.006   0.008   0.007   0.007</pr
 <p>服务器上（128 核，数据到 <code>10⁹</code>）的测量：</p>
 <table><thead><tr><th><code>N</code></th><th>素数幅度</th><th>合数幅度</th></tr></thead><tbody><tr><td><code>10⁸</code></td><td>−0.066 ± 0.005</td><td>−0.001</td></tr><tr><td><code>3×10⁸</code></td><td>−0.075 ± 0.004</td><td>+0.010</td></tr><tr><td><code>10⁹</code></td><td>−0.049 ± 0.006</td><td>+0.002</td></tr></tbody></table>
 <p><strong>效应活到 <code>10⁹</code></strong>，素数处仍为负，合数处仍为零。窗口间散布 <code>±0.025</code> 是窗内误差（<code>±0.006</code>） 的四倍——这是 §5.9 的&quot;场不白&quot;的第一个征兆。</p>
-<h2>4.12 不是显式公式（初步）</h2>
-<p>用八个零点拟合 <code>c(k)</code>，最佳 <code>R² = 0.49</code>。这曾被读作&quot;零点不解释数据&quot;。<strong>这个结论是错的</strong>， 因为零点的权重不该拟合——它们由权重的 Mellin 变换固定。§5.11 给出无拟合的计算。</p>
-<hr/>
+<h2>4.12 零点能解释什么、不能解释什么</h2>
+<p>哥德巴赫误差的经典读法是：它由 <code>ζ</code> 的零点通过显式公式驱动。这个读法一部分可直接检验， 一部分不能；本节把两部分分开，因为早期版本下了更强的结论，而那个结论是错的。</p>
+<p><strong>算了什么。</strong> 用高度 <code>40 000</code> 以下的 <code>48533</code> 个零点，在窗口 <code>N = 12000+2i, i &lt; 15000</code> 上 构造两个&quot;零点驱动&quot;的场（系数取正，这是最有利于显式公式的选择）：</p>
+<pre>L(N) = Σ_j N^{iγ_j}/γ_j                            （单零点：密度型）
+P(N) = |L(N)|² = Σ_{j,k} N^{i(γ_j+γ_k)}/(γ_j γ_k)   （双零点：配对计数型）</pre>
+<table><thead><tr><th>场</th><th>lag-1 自相关</th><th>lag-10</th><th>sd</th></tr></thead><tbody><tr><td><code>L</code></td><td><strong>+0.996</strong></td><td>+0.950</td><td>0.105</td></tr><tr><td><code>P</code></td><td><strong>+0.990</strong></td><td>+0.915</td><td>0.023</td></tr><tr><td>实测 <code>ε</code></td><td>−0.027（lag 1）；lag 210 处 <code>+0.065</code>（§5.9）</td><td>−0.031</td><td>0.086</td></tr></tbody></table>
+<p><strong>这说明了什么，没说明什么。</strong> 上面两个场在 <code>N</code> 上光滑，是因为它们带着<em>线性</em>显式公式的 权重 <code>1/γ</code>：求和由最低的零点主导，其相位在相邻 <code>N</code> 之间只移动不到 <code>0.02</code> 弧度。这是关于 误差的<em>线性</em>（密度）分量的真实陈述，而且与测量相符：<code>corr(ε, m) = 0.105</code>，即该分量约占方差的 <code>1%</code>（§5.1(f)）。</p>
+<p><strong>但不能由此推出&quot;剩下的部分没有零点表示&quot;。</strong> 这里有两处错误：</p>
+<ol><li><strong>权重不是该用的那个。</strong> 二元哥德巴赫的显式公式里，零点对 <code>(ρ₁, ρ₂)</code> 进入时的 Mellin 权重是 <code>∫_{1/3}^{2/3} φ(u)φ(1−u) u^{ρ₁−1}(1−u)^{ρ₂−1} du</code>，<strong>不是</strong> <code>1/(ρ₁ρ₂)</code>。上面的 <code>1/γ</code> 是一个 选择，而且正是使场光滑的那个选择。</li><li><strong>光滑权重并不压制高零点。</strong> 相位 <code>γ₁ log u + γ₂ log(1−u)</code> 的驻点在 <code>u* = γ₁/(γ₁+γ₂)</code>，当 <code>1/2 ≤ γ₁/γ₂ ≤ 2</code> 时落在支撑 <code>[1/3,2/3]</code> 内部；由驻相法，积分只按 <code>|γ₁+γ₂|^{-1/2}</code> 衰减，不是指数衰减。所以高频零点对 <code>γ₁+γ₂ ~ T</code> 会存活下来，贡献 <code>N^{i(γ₁+γ₂)}</code>，其相位在相邻偶数 <code>N</code> 之间跳变 <code>O(1)</code>——这是<strong>白</strong>分量，不是光滑分量。</li></ol>
+<p><strong>对结论的后果。</strong> 已经确立的是更弱、但仍然有用的陈述：<strong>线性零点密度项约占 <code>ε</code> 方差的 <code>1%</code>，不是 <code>c(k)</code> 的载体。</strong> 零点对项<strong>没有</strong>被这个计算排除。§5.11 在 <code>c(k)</code> 的层面上检验了 线性项，得到同样的结论（分量量级对得上 <code>c(2)</code>，但不组织 <code>c(k)</code>）。要完全排除零点对项，需要 用正确权重去算那个二重和——那个没做。</p>
 <h1>5. 为什么这个测量令人意外</h1>
 <h2>5.1 先排除平凡解释</h2>
 <p>主项：<code>ΣC/Σmain</code> 在 <code>0.99–1.01</code> 之间（§2.2）。归一化：<code>k=2</code> 时 <code>c(2)</code> 与 <code>corr(G(N),G(2N))</code> 重合到 <code>0.001</code>。估计量：块自举、Spearman、截尾、逆方差加权都给出同一 结论。<strong>这些都不解释效应，但必须先关闭。</strong></p>

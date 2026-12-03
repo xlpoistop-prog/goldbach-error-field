@@ -628,44 +628,55 @@ resolves** — the statistical error at each scale (`0.006`) is five times small
 scale-to-scale spread, and the two cannot be separated by construction.
 
 
-## 4.12 Not the explicit formula: the zeros build a smooth field, not a white one
+## 4.12 What the zeros can and cannot account for
 
 The classical reading of a Goldbach error is that it is driven by the zeros of `ζ` through the
-explicit formula. That reading is testable directly, and it fails on the *statistics* rather
-than on a number.
+explicit formula. Part of that reading is testable directly, and part of it is not; the two parts
+are separated here, because an earlier version of this section drew the stronger conclusion and
+it was wrong.
 
-We computed the `48533` zeros of `ζ` below height `40 000` (Riemann–Siegel sign changes plus
-vectorised bisection, `2.3 s`) and built the two fields the explicit formula can produce on the
-window `N = 12000+2i`, `i < 15000`:
+**What was computed.** The `48533` zeros of `ζ` below height `40 000` (Riemann–Siegel sign changes
+plus vectorised bisection) were used to build the two linear(two zero) fields
 
 ```
 L(N) = Σ_j N^{iγ_j}/γ_j                            (one zero: density-like)
 P(N) = |L(N)|² = Σ_{j,k} N^{i(γ_j+γ_k)}/(γ_j γ_k)   (two zeros: pair-count-like)
 ```
 
-with real positive coefficients — the most favourable choice, since any phase assignment only
-adds cancellation. Then
+on the window `N = 12000+2i`, `i < 15000`, with positive coefficients. Then
 
 | field | lag-1 autocorr. | lag-10 | sd |
 |---|---|---|---|
 | `L` | **+0.996** | +0.950 | 0.105 |
 | `P` | **+0.990** | +0.915 | 0.023 |
-| measured `ε` | **−0.027** | −0.031 | 0.086 |
+| measured `ε` | −0.027 (lag 1); `+0.065` at lag 210, §5.9 | −0.031 | 0.086 |
 
-**The zero-driven fields are smooth in `N`; the measured field is white.** The reason is
-structural: the explicit formula weights zeros by `1/ρ`, so the sum is dominated by the lowest
-zeros (`γ ≈ 14–100`), whose phase `γ·ΔN/N` changes by `< 0.02` rad between adjacent `N`. No
-choice of window or scale changes this — the low zeros are always the ones with the weight.
+**What this shows, and what it does not.** The fields above are smooth in `N`, because they carry
+the weight `1/γ` of the *linear* explicit formula: the sum is dominated by the lowest zeros, whose
+phase moves by less than `0.02` rad between adjacent `N`. That is a real statement about the
+*linear* (density) component of the error, and it matches the measurement: `corr(ε, m) = 0.105`,
+i.e. that component is about `1%` of the variance (§5.1(f)).
 
-This does not contradict §5.1(f); it explains it. The zeros control the *smooth* (density)
-component of the error, and that component is measured to be `≈1%` of the variance
-(`corr(ε,m) = 0.105`). **The remaining `99%` — the pairing noise, which is what carries `c(k)` —
-has no zero representation at all.** So the effect cannot be the classical zero-driven error
-term, and the "already known" reading of S8 is closed: the answer to *new phenomenon or known
-implication* is **not the known implication**, whatever else it may be.
+**It does not follow that the rest has no zero representation.** Two errors were made:
 
+1. **The weight is not the one that occurs.** In the binary Goldbach explicit formula the pair of
+   zeros `(ρ₁, ρ₂)` enters with the Mellin weight
+   `∫_{1/3}^{2/3} φ(u)φ(1−u) u^{ρ₁−1}(1−u)^{ρ₂−1} du`, *not* with `1/(ρ₁ρ₂)`. The `1/γ` above was
+   a choice, and it is the choice that makes the field smooth.
+2. **The smooth weight does not suppress high zeros.** The phase `γ₁ log u + γ₂ log(1−u)` is
+   stationary at `u* = γ₁/(γ₁+γ₂)`, which lies inside the support `[1/3,2/3]` whenever
+   `1/2 ≤ γ₁/γ₂ ≤ 2`; by stationary phase the integral then decays only like
+   `|γ₁+γ₂|^{-1/2}`, not exponentially. High-frequency pairs `γ₁+γ₂ ~ T` therefore survive and
+   contribute `N^{i(γ₁+γ₂)}`, whose phase jumps by `O(1)` between adjacent even `N` — a *white*
+   contribution, not a smooth one.
 
----
+**The consequence for the conclusion.** What is established is the weaker and still useful
+statement: **the linear zero-density term accounts for about `1%` of the variance of `ε`, and is
+not the carrier of `c(k)`.** The pair terms are *not* excluded by this computation. §5.11 tests
+the linear ones at the level of `c(k)` and finds the same thing (a component of the right order
+for `c(2)`, but not organising `c(k)` across `k`). A full exclusion of the pair terms would need a
+computation of the double sum with the correct weight, which has not been done.
+
 
 # 5. Why the measurement is surprising
 
